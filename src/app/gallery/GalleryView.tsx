@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import ArtworkCard from '@/components/artwork/ArtworkCard';
@@ -22,12 +22,12 @@ interface GalleryViewProps {
 /**
  * The gallery wall. It opens on her selection (or on all work when she has not
  * picked one); chips narrow it. The active chip lives in the URL
- * (?tag=Animation, ?view=all) so Back, refresh and shared links keep it.
+ * (?tag=Animation, ?view=all) so Back, refresh and shared links keep it. The
+ * piece open in the lightbox is there too (?work=slug), so a link opens it.
  */
 export default function GalleryView({ artworks, selected, tags }: GalleryViewProps) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const chipRowRef = useRef<HTMLDivElement>(null);
   const hasScrolledChips = useRef(false);
 
@@ -49,6 +49,20 @@ export default function GalleryView({ artworks, selected, tags }: GalleryViewPro
       : filter.kind === 'all'
         ? artworks
         : artworks.filter((artwork) => artwork.tags.includes(filter.tag));
+
+  const workKey = (artwork: Artwork) => artwork.slug ?? artwork._id;
+  const workParam = searchParams.get('work');
+  const workIndex = workParam ? visible.findIndex((artwork) => workKey(artwork) === workParam) : -1;
+  const openIndex = workIndex >= 0 ? workIndex : null;
+
+  // Opening, stepping and closing replace the URL in place, so Back still leaves the gallery view.
+  const setOpenIndex = (index: number | null) => {
+    const params = new URLSearchParams(window.location.search);
+    if (index === null) params.delete('work');
+    else params.set('work', workKey(visible[index]));
+    const query = params.toString();
+    window.history.replaceState(null, '', `${pathname}${query ? `?${query}` : ''}`);
+  };
 
   const choose = (next: Filter) => {
     let query = '';

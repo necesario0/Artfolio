@@ -19,7 +19,7 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
   line-height: 1.1;
   margin-bottom: 1.25rem;
 }
@@ -81,7 +81,7 @@
   display: inline-block;
   padding: 0.15rem 0.8rem;
   border-radius: 50px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -116,7 +116,7 @@
 }
 
 .subTitle {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -147,7 +147,7 @@
 
 .requestText {
   white-space: pre-line;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--text-color);
   user-select: all;
@@ -235,7 +235,7 @@
 }
 
 .platform {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -245,7 +245,7 @@
 
 .handle {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -294,7 +294,7 @@
 
 .signature {
   font-family: var(--font-cursive-swash);
-  font-size: clamp(2.5rem, 7vw, 3.25rem);
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
   line-height: 1;
   color: var(--text-color);
 }
@@ -309,7 +309,7 @@
 }
 
 .creditText {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-style: italic;
   color: #666666;
   line-height: 1.6;
@@ -347,7 +347,7 @@
 }
 
 .creditPlatform {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -415,9 +415,6 @@
     margin-bottom: 3rem;
   }
 
-  .title {
-    font-size: clamp(2.5rem, 11vw, 3rem);
-  }
 
   .card {
     padding: 1rem 1.1rem;

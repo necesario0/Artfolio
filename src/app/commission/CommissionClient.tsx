@@ -99,6 +99,8 @@ export default function CommissionClient({
   );
   const exampleIndex = examples.findIndex((example) => example.tierIndex === activeIndex);
   const touchStartX = useRef<number | null>(null);
+  // The carousel remounts per tier, so focus returns to whichever center frame is current.
+  const centerFrameRef = useRef<HTMLButtonElement>(null);
 
   const count = tiers.length;
   const current = tiers[activeIndex];
@@ -159,6 +161,7 @@ export default function CommissionClient({
 
             <button
               type="button"
+              ref={centerFrameRef}
               className={`${styles.frame} ${styles.centerFrame}`}
               onClick={() => setLightboxOpen(true)}
               aria-label={`View the ${current.name} example full size`}
@@ -304,7 +307,10 @@ export default function CommissionClient({
         items={examples.map((example) => example.artwork)}
         index={lightboxOpen && exampleIndex >= 0 ? exampleIndex : null}
         onIndexChange={(index) => setActiveIndex(examples[index].tierIndex)}
-        onClose={() => setLightboxOpen(false)}
+        onClose={() => {
+          setLightboxOpen(false);
+          requestAnimationFrame(() => centerFrameRef.current?.focus({ preventScroll: true }));
+        }}
         label="Commission example"
       />
     </>

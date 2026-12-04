@@ -71,7 +71,7 @@
 .reopeningNote {
   margin-top: 0.75rem;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--text-color);
 }
 
@@ -225,7 +225,7 @@
 }
 
 .tierPosition {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   color: #666666;
@@ -380,7 +380,7 @@
 
 .stepTitle {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 2.1rem;
@@ -417,7 +417,7 @@
   border-radius: 12px;
   background: #f5f5f7;
   color: var(--text-color);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   max-width: 34rem;
 }
@@ -460,7 +460,7 @@
 .termsLink {
   margin-top: 1.5rem;
   padding-left: 3.25rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .dosDontsWrapper {

@@ -101,7 +101,7 @@ export function artworkMeta(artwork: Artwork): string {
   if (artwork.type === 'video') parts.push('Animation');
   if (artwork.type === 'storybook') {
     const count = artwork.pages?.length ?? 0;
-    parts.push(count > 1 ? `Storybook, ${count} pages` : 'Storybook');
+    parts.push(count > 1 ? `Storybook, ${count} pages` : 'Storybook');
   }
   return parts.filter(Boolean).join(' · ');
 }
