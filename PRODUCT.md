@@ -27,9 +27,9 @@ A single artist's own site, covering both sides of her practice: still illustrat
 
 - **Home** - hero with name and role ("Illustrator & Animator"), links to Gallery and, when open, Commission; an "About the Artist" bio with her software tools.
 - **Gallery** (`/gallery`) - filterable by tags (currently one tag at a time); tags come from the artwork data. Each artwork has title, medium, year, optional description, and is one of three media types: image, video (MP4/MOV with poster image), or storybook (multiple pages viewed in sequence in the lightbox).
-- **Commission** (`/commission`) - carousel of commission types with example images and pricing labels and values; general terms, do's and don'ts, and payment info (PayPal). A closed state replaces the page when commissions are off. Decided 2026-12-05: when closed, the tiers and prices stay visible under a clear "Closed" label (with an optional reopening note) so clients can plan; today's implementation still hides them.
-- **Contact** (`/contact`) - Discord (copy handle), X/Twitter, and the site developer's Instagram.
-- **Sanity Studio** (`/studio`) - where the artist edits artwork, commission types, and the site-wide "Commissions Open" toggle. Changes go live without a redeploy.
+- **Commission** (`/commission`) - carousel of commission types with example images, an all-tier price sheet, a "How to order" sequence (request first, PayPal payment only after she confirms), do's and don'ts, and terms. Decided 2026-12-05: when closed, the tiers and prices stay visible under a clear "Closed" label (with an optional reopening note) so clients can plan. The request button carries the chosen tier to Contact (`/contact?tier=`).
+- **Contact** (`/contact`) - two doors: Commissions (live open/closed status, what to send, a ready-to-copy request message, Discord and X) and Work inquiries (email, CV, ArtStation, LinkedIn, each shown only when set in Sanity). The developer credit and Instagram link sit in a quiet sign-off at the bottom.
+- **Sanity Studio** (`/studio`) - where the artist edits artwork, commission types, the site-wide "Commissions Open" toggle, and (in Site Settings) the reopening note, terms, do's and don'ts, payment rules, PayPal handle, order steps and contact details. Empty fields fall back to the text the site shipped with. Changes go live without a redeploy (commission page within about a minute).
 
 ## Capabilities and Constraints
 
