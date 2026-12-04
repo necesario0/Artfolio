@@ -58,3 +58,22 @@ main {
     transform: translateY(0);
   }
 }
+
+/* Keyboard focus: one visible ring site-wide, never shown for mouse clicks */
+:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+/* Text kept for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
