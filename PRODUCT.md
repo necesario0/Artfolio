@@ -35,7 +35,7 @@ A single artist's own site, covering both sides of her practice: still illustrat
 
 - Next.js 16 (App Router), TypeScript, CSS Modules, Sanity CMS, hosted on Vercel with Vercel Analytics and Speed Insights.
 - All artwork, commission tiers, prices, and the commissions open/closed state must stay editable in Sanity Studio by a non-developer. Hardcoding content that she would need to change is not acceptable.
-- Scope of work shown: digital illustration and animation. Tattooing appears only as a mention in the bio, not as a portfolio category or a bookable service.
+- Scope of work shown: digital illustration and animation are the highlight. Tattoo work is a secondary part of her practice: it may appear in the gallery (there is a Tattoo tag) and in the bio, but it should not lead the home page, the gallery's first impression, or the commission offering for now. Whether tattoos become a bookable service is undecided.
 - Typefaces in the repo are trial files (Adlery Pro / Adlery Swash trial, Adlery under a CC BY-NC license, plus The Seasons). Whether they are licensed for a site that sells commissions is unresolved.
 - Open decision: how commission requests arrive. Today "Request Commission" links to the Contact page (Discord / X DMs). An on-site request form has not been ruled in or out.
 - The bio's profile picture is still a placeholder icon.
