@@ -8,8 +8,16 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: "chilovesyuu",
-  description: "A professional portfolio showcasing fine art and digital illustrations.",
+  title: {
+    default: "chilovesyuu",
+    template: "%s - chilovesyuu",
+  },
+  description:
+    "chilovesyuu is the portfolio of Jillianne Sibal, an illustrator and animator from NCR, Philippines: illustration, animation, and character art commissions.",
+  openGraph: {
+    siteName: "chilovesyuu",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -20,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className={`${adleryPro.variable} ${adlerySwash.variable} ${theSeasons.variable}`}>
-        <Suspense fallback={<Navbar commissionsOpen={true} />}>
+        <Suspense fallback={<Navbar />}>
           <NavbarWrapper />
         </Suspense>
         {children}

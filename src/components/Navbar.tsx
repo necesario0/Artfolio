@@ -1,65 +1,135 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 
-export default function Navbar({ commissionsOpen: _commissionsOpen = true }: { commissionsOpen?: boolean }) {
-  void _commissionsOpen;
+const LINKS = [
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/commission', label: 'Commission' },
+  { href: '/contact', label: 'Contact' },
+] as const;
+
+type NavbarProps = {
+  /**
+   * Site-wide commission status from Sanity. `undefined` means not known yet
+   * (the streaming fallback), so no status is shown rather than a guess.
+   */
+  commissionsOpen?: boolean;
+};
+
+function isCurrent(pathname: string | null, href: string) {
+  if (!pathname) return false;
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export default function Navbar({ commissionsOpen }: NavbarProps) {
   const pathname = usePathname();
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const menuId = useId();
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const lastScrollY = useRef(0);
+  const [isTucked, setIsTucked] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const closeMenu = useCallback((returnFocus: boolean) => {
+    setIsMenuOpen(false);
+    if (returnFocus) menuButtonRef.current?.focus();
+  }, []);
+
+  // Tuck the bar away while scrolling down, bring it back on any scroll up.
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      // On mobile, we keep it visible more often
-      if (currentScrollY < 10) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && !isMenuOpen) {
-        // Scrolling down
-        setIsVisible(false);
-      } else {
-        // Scrolling up or menu is open
-        setIsVisible(true);
-      }
-      
-      setLastScrollY(currentScrollY);
+      const y = window.scrollY;
+      setIsTucked(y >= 10 && y > lastScrollY.current);
+      lastScrollY.current = y;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY, isMenuOpen]);
+  }, []);
+
+  // While the mobile menu is open: Esc and any press outside the bar close it.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenu(true);
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      const nav = navRef.current;
+      if (!nav || nav.contains(event.target as Node)) return;
+      // Only pull focus back if it was inside the menu that is disappearing.
+      closeMenu(nav.contains(document.activeElement));
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [isMenuOpen, closeMenu]);
 
   // Hide Navbar on the studio route
   if (pathname?.startsWith('/studio')) {
     return null;
   }
 
-  return (
-    <nav className={`${styles.nav} ${!isVisible ? styles.tucked : ''} ${isMenuOpen ? styles.menuOpen : ''}`}>
-      <div className={styles.logo}>
-        <Link href="/" onClick={() => setIsMenuOpen(false)}>ARTFOLIO</Link>
-      </div>
+  const navClassName = [
+    styles.nav,
+    isTucked && !isMenuOpen ? styles.tucked : '',
+    isMenuOpen ? styles.menuOpen : '',
+  ].filter(Boolean).join(' ');
 
-      <button 
-        className={`${styles.hamburger} ${isMenuOpen ? styles.hamburgerActive : ''}`}
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-        aria-label="Toggle Menu"
+  return (
+    <nav ref={navRef} className={navClassName}>
+      <Link
+        href="/"
+        className={styles.wordmark}
+        aria-current={isCurrent(pathname, '/') ? 'page' : undefined}
+        onClick={() => setIsMenuOpen(false)}
       >
-        <span />
-        <span />
-        <span />
+        chilovesyuu
+      </Link>
+
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className={styles.menuButton}
+        aria-label="Menu"
+        aria-expanded={isMenuOpen}
+        aria-controls={menuId}
+        onClick={() => setIsMenuOpen((open) => !open)}
+      >
+        <span className={styles.menuIcon} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
 
-      <ul className={`${styles.links} ${isMenuOpen ? styles.linksVisible : ''}`}>
-        <li><Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link></li>
-        <li><Link href="/gallery" onClick={() => setIsMenuOpen(false)}>Gallery</Link></li>
-        <li><Link href="/commission" onClick={() => setIsMenuOpen(false)}>Commission</Link></li>
-        <li><Link href="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link></li>
+      <ul id={menuId} className={styles.links}>
+        {LINKS.map(({ href, label }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={isCurrent(pathname, href) ? 'page' : undefined}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <span className={styles.label}>{label}</span>
+              {href === '/commission' && commissionsOpen === false && (
+                <>
+                  {/* The space keeps the accessible name "Commission Closed". */}
+                  {' '}
+                  <span className={styles.status}>Closed</span>
+                </>
+              )}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );

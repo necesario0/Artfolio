@@ -152,12 +152,12 @@ A strictly achromatic palette: white, near-black, and a ladder of grays, with on
 **Character:** A handwritten signature over a refined fashion-magazine serif, with a neutral sans carrying the reading and UI load. The script appears only as the artist's name, so it reads as a signature on the wall rather than a style.
 
 ### Hierarchy
-- **Display** (Adlery Swash 400, clamp(3.5rem, 10vw, 5rem), line-height 0.8): the hero name and the loading-screen name (clamp(3rem, 10vw, 6rem)). Nothing else.
+- **Display** (Adlery Swash 400, clamp(3.5rem, 10vw, 5rem), line-height 0.8): the hero name, the loading-screen name (clamp(3rem, 10vw, 6rem)), and the navbar wordmark (2rem, 1.75rem on mobile). Nothing else.
 - **Headline** (The Seasons, clamp(2.5rem, 8vw, 3.5rem)): page titles such as Gallery and "Get in Touch" (Contact runs larger, clamp(3rem, 8vw, 4.5rem)). The artist name in the bio uses 400 at clamp(2rem, 5vw, 2.5rem) with 0.03em tracking.
 - **Title** (The Seasons, 1.2rem, uppercase, 0.1em tracking, hairline rule beneath): section titles on the Commission page; the bio's "About the Artist" uses weight 300 at clamp(1.4rem, 4vw, 1.8rem) with 0.12em tracking; commission type labels use 0.2em tracking.
 - **Artwork Title** (The Seasons, clamp(1.1rem, 2.5vw, 1.3rem)): artwork names on gallery cards, active category heading, contact handles.
 - **Body** (Inter 400, clamp(1.05rem, 2.5vw, 1.2rem), line-height 1.8, graphite): bio paragraphs, max width 800px. Site default line-height is 1.6; terms lists run at 0.9rem.
-- **Label** (Inter 500, 0.75 to 0.85rem, uppercase, 0.05 to 0.15em tracking): nav links, artwork medium and year, platform names on contact cards, "Illustrator & Animator" subtitle (0.15em).
+- **Label** (Inter 500, 0.75 to 0.85rem, uppercase, 0.05 to 0.15em tracking; the nav status badge drops to 0.65rem): nav links, artwork medium and year, platform names on contact cards, "Illustrator & Animator" subtitle (0.15em).
 
 ### Named Rules
 **The Signature Rule.** The script face is the artist's signature. Use it only for the name **chilovesyuu**, never for headings, buttons, or decoration.
@@ -202,9 +202,12 @@ Soft geometry everywhere the visitor touches: pills for navigation and filters, 
 ### Navigation
 A floating frosted-glass pill, the most distinctive UI element.
 - **Style:** fixed 20px from the top, centered, `min(1200px, 90%)` wide, 20% white with blur and saturation, a 30% white hairline border, full pill radius (50px), Glass Float shadow.
-- **Typography:** wordmark at 1.2rem, 600, 0.15em tracking, ink; links in Label style, graphite, 2.5rem apart.
-- **States:** hover darkens the link to black and draws a 2px black underline from left to right (0.4s). The bar tucks away upward (slides up and fades) when scrolling, with a 0.5s ease-out.
-- **Mobile (under 768px):** 25px radius, a three-line hamburger that morphs into an X, and a dropdown panel of 95% white glass, 20px radius, centered 1.1rem links.
+- **Wordmark:** the signature **chilovesyuu** in Adlery Swash at 2rem (1.75rem on mobile), ink, line-height 1, linking home. It is the only home link; there is no separate "Home" item. On the home page it carries `aria-current="page"`.
+- **Links:** Gallery, Commission, Contact in Label style, graphite, 2.5rem apart.
+- **States:** hover darkens the link to black and draws a 2px black underline from left to right (0.4s). The current page keeps that underline drawn and its link black, marked with `aria-current="page"`. Keyboard focus shows a 2px ink outline (3px offset on the wordmark and menu button, 6px on links so it clears the underline, 4px corner radius). The bar tucks away upward (slides up and fades) when scrolling down, with a 0.5s ease-out, and returns on scroll up or when keyboard focus enters it.
+- **Commission status:** the Commission link is always present. When the Sanity toggle is off (or settings are missing), a quiet **Closed** badge follows the label: 0.65rem Inter 500, uppercase with 0.1em tracking, graphite on 6% black, pill radius. When open, nothing is added.
+- **Mobile (under 768px):** 25px radius, a three-line icon in a 44px button labelled "Menu" (`aria-expanded`, `aria-controls`) that morphs into an X, and a dropdown panel of 95% white glass, 20px radius, with centered 1.1rem links in 48px rows (the Closed badge hangs right of the centered label). The panel fades and drops 10px in (0.3s) and is `visibility: hidden` when closed. Esc or a press outside the bar closes it, and Esc returns focus to the menu button.
+- **Reduced motion:** the tuck becomes a fade in place, the menu panel fades without moving, and the underline and icon morph switch instantly.
 
 ### Buttons and Links
 - **Hero Links:** plain black text links with no box ("View Gallery", "Commission Me"). On hover they slide right 8px, fade to #767676, and reveal a serif arrow.
