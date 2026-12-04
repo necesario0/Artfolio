@@ -111,8 +111,6 @@
 .wordmark:focus-visible,
 .links a:focus-visible,
 .menuButton:focus-visible {
-  outline: 2px solid #1a1a1a;
-  outline-offset: 3px;
   border-radius: 4px;
 }
 

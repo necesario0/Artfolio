@@ -12,7 +12,7 @@ const SIZES = '(min-width: 1240px) 700px, (min-width: 700px) 58vw, 100vw';
 
 /** The first pieces of her "Selected Work" list, right under the hero. */
 export default function SelectedWork({ artworks }: { artworks: Artwork[] }) {
-  const [openArtwork, setOpenArtwork] = useState<Artwork | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section className={styles.section} aria-labelledby="selected-work-title">
@@ -24,7 +24,9 @@ export default function SelectedWork({ artworks }: { artworks: Artwork[] }) {
         artworks={artworks}
         layout="feature"
         entrance="scroll"
-        renderItem={(artwork) => <ArtworkCard artwork={artwork} sizes={SIZES} onOpen={setOpenArtwork} />}
+        renderItem={(artwork, index) => (
+          <ArtworkCard artwork={artwork} sizes={SIZES} onOpen={() => setOpenIndex(index)} />
+        )}
       />
 
       <Link href="/gallery?view=all" className={styles.allLink}>
@@ -34,7 +36,7 @@ export default function SelectedWork({ artworks }: { artworks: Artwork[] }) {
         </svg>
       </Link>
 
-      <Lightbox artwork={openArtwork} onClose={() => setOpenArtwork(null)} />
+      <Lightbox items={artworks} index={openIndex} onIndexChange={setOpenIndex} onClose={() => setOpenIndex(null)} />
     </section>
   );
 }

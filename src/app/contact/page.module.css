@@ -437,17 +437,3 @@
     margin-top: 4.5rem;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .header,
-  .doors {
-    animation: none;
-  }
-
-  .card,
-  .iconWrapper,
-  .copyButton,
-  .creditCard {
-    transition: none;
-  }
-}

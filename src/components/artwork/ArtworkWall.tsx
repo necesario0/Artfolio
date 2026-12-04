@@ -40,8 +40,31 @@ export default function ArtworkWall({ artworks, layout, renderItem, entrance, cl
     </div>
   );
 
+  const wallClass = [styles.wall, entrance && styles[entrance], className].filter(Boolean).join(' ');
+
+  // One or two pieces on the gallery wall: center them at a generous size
+  // instead of leaving them in the left columns of an empty three-column grid.
+  if (layout === 'gallery' && artworks.length < 3) {
+    return (
+      <div className={wallClass}>
+        {artworks.length === 2 && (
+          <div className={`${styles.columns} ${styles.fewTwo}`} style={{ gridTemplateColumns: '1fr 1fr' }}>
+            {artworks.map((artwork, index) => (
+              <div key={artwork._id} className={styles.column}>
+                {cell(artwork, index)}
+              </div>
+            ))}
+          </div>
+        )}
+        <div className={`${styles.single} ${artworks.length === 1 ? styles.fewOne : styles.gallerySingle}`}>
+          {artworks.map(cell)}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className={[styles.wall, entrance && styles[entrance], className].filter(Boolean).join(' ')}>
+    <div className={wallClass}>
       {SETS[layout].map(({ className: setClass, weights }) => (
         <div
           key={weights.join(':')}

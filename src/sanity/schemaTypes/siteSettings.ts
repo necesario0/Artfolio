@@ -35,6 +35,7 @@ export const siteSettingsType = defineType({
   groups: [
     { name: 'status', title: 'Commission status', default: true },
     { name: 'showcase', title: 'Home & Gallery' },
+    { name: 'about', title: 'About' },
     { name: 'commission', title: 'Commission terms' },
     { name: 'payment', title: 'Payment' },
     { name: 'contact', title: 'Contact' },
@@ -108,6 +109,80 @@ export const siteSettingsType = defineType({
           if (unknown.length === 0) return true
           return `No artwork uses ${unknown.map((t) => `"${t}"`).join(', ')}. Check the spelling.`
         }).warning(),
+      ],
+    }),
+    defineField({
+      name: 'heroCaption',
+      title: 'Home painting caption',
+      type: 'string',
+      group: 'showcase',
+      description:
+        'Optional. A short credit for the painting behind your name on the home page, e.g. its title and year. Shown small in the corner only when filled in.',
+    }),
+    defineField({
+      name: 'portrait',
+      title: 'Portrait',
+      type: 'image',
+      group: 'about',
+      options: { hotspot: true },
+      description: 'Optional. A photo or self-portrait shown above your name in "About the Artist". Nothing shows while this is empty.',
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'One sentence describing the picture, for visitors who use a screen reader.',
+        }),
+      ],
+    }),
+    defineField({
+      name: 'artistName',
+      title: 'Name',
+      type: 'string',
+      group: 'about',
+      description: 'Leave empty to keep "Jillianne Sibal".',
+    }),
+    defineField({
+      name: 'location',
+      title: 'Based in',
+      type: 'string',
+      group: 'about',
+      description: 'Leave empty to keep "Philippines, NCR".',
+    }),
+    defineField({
+      name: 'bio',
+      title: 'About the Artist',
+      type: 'array',
+      group: 'about',
+      of: [defineArrayMember({ type: 'text', rows: 4 })],
+      description: 'One entry per paragraph, in the order shown. Leave empty to keep the current text.',
+    }),
+    { ...textList('training', 'Studied', 'One line per course or school, e.g. "Multimedia Arts and Animation (college)". Leave empty to keep the current list.'), group: 'about' },
+    defineField({
+      name: 'toolGroups',
+      title: 'Tools',
+      type: 'array',
+      group: 'about',
+      description: 'Software, grouped by what you use it for. Leave empty to keep the current list.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'toolGroup',
+          fields: [
+            defineField({ name: 'label', title: 'Used for', type: 'string', description: 'e.g. Drawing, 3D' }),
+            defineField({
+              name: 'tools',
+              title: 'Software',
+              type: 'array',
+              of: [defineArrayMember({ type: 'string' })],
+              options: { layout: 'tags' },
+            }),
+          ],
+          preview: {
+            select: { title: 'label', tools: 'tools' },
+            prepare: ({ title, tools }) => ({ title: title || 'Tools', subtitle: (tools as string[] | undefined)?.join(', ') }),
+          },
+        }),
       ],
     }),
     defineField({

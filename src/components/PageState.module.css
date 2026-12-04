@@ -1,4 +1,4 @@
-/* Loading and error states for /commission */
+/* Loading and error states shared by every page (see PageError and each loading.tsx). */
 
 .container {
   max-width: 1200px;
@@ -102,6 +102,56 @@
   width: min(200px, 50%);
 }
 
+/* Gallery: a row of chips over three columns of placeholder cards. */
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 2.5rem;
+}
+
+.chips .line {
+  width: 5.5rem;
+  height: 2.25rem;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  width: 100%;
+  max-width: 1336px;
+}
+
+.card {
+  display: block;
+  height: 320px;
+  border-radius: 16px;
+  background: #f5f5f7;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.card:nth-child(3n + 2) {
+  height: 420px;
+}
+
+@media (max-width: 999.98px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599.98px) {
+  .wall {
+    grid-template-columns: minmax(0, 450px);
+    justify-content: center;
+  }
+
+  .card:nth-child(n + 3) {
+    display: none;
+  }
+}
+
 @keyframes pulse {
   50% {
     opacity: 0.5;
@@ -118,17 +168,5 @@
 @media (max-width: 600px) {
   .container {
     padding: 7rem 1rem 3rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sideFrame,
-  .centerFrame,
-  .line {
-    animation: none;
-  }
-
-  .button {
-    transition: none;
   }
 }

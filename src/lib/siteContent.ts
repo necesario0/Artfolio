@@ -122,6 +122,41 @@ export const DEFAULT_CONTACT_CONTENT: ContactContent = {
   workIntro: 'For studio, freelance, or collaboration work.',
 };
 
+export interface ToolGroup {
+  label: string;
+  tools: string[];
+}
+
+export interface AboutContent {
+  name: string;
+  location: string;
+  /** Her bio, one string per paragraph. */
+  bio: string[];
+  training: string[];
+  toolGroups: ToolGroup[];
+}
+
+/**
+ * The home page "About the Artist" text as it shipped. The paragraphs are her own
+ * words, unchanged; only their order puts illustration and animation first.
+ */
+export const DEFAULT_ABOUT_CONTENT: AboutContent = {
+  name: 'Jillianne Sibal',
+  location: 'Philippines, NCR',
+  bio: [
+    'I’ve been drawing for as long as I can remember. I took Visual and Graphic Design in high school and pursued Multimedia Arts and Animation in college, where I developed my skills in 2D and 3D animation, character and prop design, storyboarding, and visual storytelling.',
+    'Ever since I was a child, I’ve always enjoyed exploring and learning new things. I like continuously expanding my skills especially when it comes to drawing and other forms of art, which is why I became really interested in multimedia arts. Right now, I’ve been working on improving my tattooing skills while continuing to create digital artwork.',
+    'I mainly use Krita as my drawing software but lately, I’ve been exploring Adobe Photoshop and Clip Studio Paint as alternatives. For 3D modeling, I’m more proficient in Maya while I use Blender primarily for sculpting. For rigging and other animation-related tasks, I’m still learning Toon Boom Harmony and currently exploring other software and alternatives to expand my skills.',
+    'I work very efficiently while maintaining quality in my work. I always make sure to meet deadlines and submit on time. Besides that I’m really friendly and easy to work with!',
+  ],
+  training: ['Multimedia Arts and Animation (college)', 'Visual and Graphic Design (high school)'],
+  toolGroups: [
+    { label: 'Drawing', tools: ['Krita', 'Photoshop', 'Clip Studio Paint'] },
+    { label: '3D', tools: ['Autodesk Maya', 'Blender'] },
+    { label: 'Animation and video', tools: ['Toon Boom Harmony', 'After Effects', 'DaVinci Resolve'] },
+  ],
+};
+
 /** Raw Site Settings fields as stored in Sanity. Every field may be missing. */
 export interface SiteSettingsDoc {
   commissionsOpen?: boolean | null;
@@ -148,6 +183,12 @@ export interface SiteSettingsDoc {
   cvUrl?: string | null;
   artstationUrl?: string | null;
   linkedinUrl?: string | null;
+  artistName?: string | null;
+  location?: string | null;
+  bio?: string[] | null;
+  training?: string[] | null;
+  toolGroups?: { label?: string | null; tools?: string[] | null }[] | null;
+  heroCaption?: string | null;
 }
 
 /** Trimmed string, or undefined when missing or blank. */
@@ -211,5 +252,19 @@ export function resolveContactContent(doc: SiteSettingsDoc | null | undefined): 
     contactIntro: textOr(doc?.contactIntro, d.contactIntro),
     requestChecklist: stringsOr(doc?.requestChecklist, d.requestChecklist),
     workIntro: textOr(doc?.workIntro, d.workIntro),
+  };
+}
+
+export function resolveAboutContent(doc: SiteSettingsDoc | null | undefined): AboutContent {
+  const d = DEFAULT_ABOUT_CONTENT;
+  const groups = (doc?.toolGroups ?? [])
+    .map((group) => ({ label: optionalText(group?.label) ?? '', tools: stringsOr(group?.tools, []) }))
+    .filter((group) => group.tools.length > 0);
+  return {
+    name: textOr(doc?.artistName, d.name),
+    location: textOr(doc?.location, d.location),
+    bio: stringsOr(doc?.bio, d.bio),
+    training: stringsOr(doc?.training, d.training),
+    toolGroups: groups.length ? groups : d.toolGroups,
   };
 }

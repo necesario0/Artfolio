@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { urlFor } from '@/sanity/lib/image';
 import type { CommissionTier } from '@/lib/siteSettings';
 import type { OrderStep } from '@/lib/siteContent';
-import CommissionLightbox from './CommissionLightbox';
+import Lightbox from '@/components/artwork/Lightbox';
+import type { Artwork } from '@/lib/artwork';
 import styles from './page.module.css';
 
 interface CommissionClientProps {
@@ -25,6 +26,24 @@ const FALLBACK_SIZE = { width: 600, height: 900 };
 
 function sizeOf(tier: CommissionTier) {
   return tier.dimensions?.width && tier.dimensions?.height ? tier.dimensions : FALLBACK_SIZE;
+}
+
+/** A tier as a piece the shared lightbox can show: its example image, or its example animation. */
+function tierAsArtwork(tier: CommissionTier): Artwork | null {
+  if (!tier.image) return null;
+  const size = sizeOf(tier);
+  return {
+    _id: tier._id,
+    title: tier.name,
+    type: tier.videoUrl ? 'video' : 'image',
+    image: { ...tier.image, alt: tier.image.alt ?? `${tier.name} commission example` },
+    width: size.width,
+    height: size.height,
+    videoUrl: tier.videoUrl,
+    videoType: tier.videoType,
+    medium: 'Commission example',
+    tags: [],
+  };
 }
 
 function TierImage({ tier, width, className, sizes, priority }: {
@@ -70,6 +89,15 @@ export default function CommissionClient({
 }: CommissionClientProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  // Only tiers with an example can open full size; the lightbox steps through those.
+  const examples = useMemo(
+    () => tiers.flatMap((tier, index) => {
+      const artwork = tierAsArtwork(tier);
+      return artwork ? [{ artwork, tierIndex: index }] : [];
+    }),
+    [tiers],
+  );
+  const exampleIndex = examples.findIndex((example) => example.tierIndex === activeIndex);
   const touchStartX = useRef<number | null>(null);
 
   const count = tiers.length;
@@ -78,14 +106,11 @@ export default function CommissionClient({
   const leftTier = tiers[(activeIndex - 1 + count) % count];
   const rightTier = tiers[(activeIndex + 1) % count];
 
-  const go = useCallback((delta: number) => {
+  const go = (delta: number) => {
     setActiveIndex((prev) => (prev + delta + count) % count);
-  }, [count]);
-
-  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
+  };
 
   const requestHref = `/contact?tier=${encodeURIComponent(current.name)}#commissions`;
-  const currentSize = sizeOf(current);
   // The request button sits under the second step and payment details under the last,
   // so clients only see where to pay after the request step.
   const requestStepIndex = Math.min(1, orderSteps.length - 1);
@@ -275,18 +300,12 @@ export default function CommissionClient({
         {terms}
       </div>
 
-      <CommissionLightbox
-        image={
-          lightboxOpen && current.image
-            ? {
-                src: urlFor(current.image).width(1800).fit('max').url(),
-                alt: `${current.name} commission example`,
-                width: currentSize.width,
-                height: currentSize.height,
-              }
-            : null
-        }
-        onClose={closeLightbox}
+      <Lightbox
+        items={examples.map((example) => example.artwork)}
+        index={lightboxOpen && exampleIndex >= 0 ? exampleIndex : null}
+        onIndexChange={(index) => setActiveIndex(examples[index].tierIndex)}
+        onClose={() => setLightboxOpen(false)}
+        label="Commission example"
       />
     </>
   );

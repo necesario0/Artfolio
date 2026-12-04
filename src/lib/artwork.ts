@@ -26,6 +26,7 @@ export interface Artwork {
   videoType?: string;
   medium?: string;
   year?: string;
+  description?: string;
   tags: string[];
 }
 
@@ -48,6 +49,7 @@ export const ARTWORK_PROJECTION = `{
   "videoType": videoFile.asset->mimeType,
   medium,
   year,
+  description,
   "tags": coalesce(tags, [])
 }`;
 
@@ -97,8 +99,9 @@ export function orderTags(artworks: Artwork[], preferred: string[] = []): TagCou
 export function artworkMeta(artwork: Artwork): string {
   const parts = [artwork.medium, artwork.year];
   if (artwork.type === 'video') parts.push('Animation');
-  if (artwork.type === 'storybook' && artwork.pages && artwork.pages.length > 1) {
-    parts.push(`${artwork.pages.length} pages`);
+  if (artwork.type === 'storybook') {
+    const count = artwork.pages?.length ?? 0;
+    parts.push(count > 1 ? `Storybook, ${count} pages` : 'Storybook');
   }
   return parts.filter(Boolean).join(' · ');
 }

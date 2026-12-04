@@ -1,5 +1,10 @@
-/* The dialog fills the viewport; its own surface is the clickable dark surround. */
+/*
+ * The dialog fills the viewport: close mark on top, the piece in the stage, and a
+ * caption row below (title, meta, description) flanked by the prev/next discs.
+ * On wide screens the discs move out to the viewport edges, beside the art.
+ */
 .dialog {
+  --focus-ring: #ffffff;
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -7,17 +12,19 @@
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 2rem;
+  padding: 0.75rem 1rem 1rem;
   border: 0;
   background: transparent;
+  color: #ffffff;
   cursor: zoom-out;
   overscroll-behavior: contain;
 }
 
 .dialog[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.75rem;
   animation: lightboxIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -32,28 +39,30 @@
   }
 }
 
-.content {
-  position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-  cursor: default;
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
 }
 
 .media {
   display: block;
   width: auto;
   height: auto;
-  max-width: 90vw;
-  max-height: 85vh;
+  max-width: min(100%, 1600px);
+  max-height: 100%;
   object-fit: contain;
+  cursor: default;
 }
 
 .notice {
   max-width: 28rem;
   padding: 2rem;
-  color: #ffffff;
   text-align: center;
   line-height: 1.6;
+  cursor: default;
 }
 
 .closeButton,
@@ -61,9 +70,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .closeButton svg,
@@ -78,84 +95,85 @@
 }
 
 .closeButton {
-  position: absolute;
-  top: -52px;
-  right: -8px;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: 0;
-  opacity: 0.85;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  justify-self: end;
 }
 
-.closeButton:hover {
-  opacity: 1;
+.navButton:disabled {
+  opacity: 0.25;
+  cursor: default;
 }
 
-.navButton {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 50px;
-  height: 50px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition:
-    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1;
+@media (hover: hover) and (pointer: fine) {
+  .closeButton:hover,
+  .navButton:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
 }
 
-.navButton:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-50%) scale(1.1);
+.footer {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 46rem);
+  cursor: default;
 }
 
-.closeButton:focus-visible,
-.navButton:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+.caption {
+  grid-column: 2;
+  text-align: center;
+  min-width: 0;
 }
 
-.prevButton {
-  left: -70px;
+.captionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
-.nextButton {
-  right: -70px;
-}
-
-.pageIndicator {
-  position: absolute;
-  bottom: -40px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #ffffff;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+.captionMeta {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-@media (max-width: 1100px) {
+.captionText {
+  max-width: 60ch;
+  max-height: 4.8em;
+  margin: 0.5rem auto 0;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Wide screens: the discs leave the caption row and sit beside the art. */
+@media (min-width: 900px) {
+  .dialog {
+    padding: 1rem 1.5rem 1.25rem;
+  }
+
   .navButton {
-    width: 44px;
-    height: 44px;
-    background: rgba(0, 0, 0, 0.45);
+    position: fixed;
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
   }
 
   .prevButton {
-    left: 10px;
+    left: 1.5rem;
   }
 
   .nextButton {
-    right: 10px;
+    right: 1.5rem;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
-    animation: none;
+  .stage {
+    padding: 0 5rem;
   }
 }

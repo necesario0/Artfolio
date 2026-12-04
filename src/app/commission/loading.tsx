@@ -1,4 +1,4 @@
-import styles from './states.module.css';
+import styles from '@/components/PageState.module.css';
 
 export default function CommissionLoading() {
   return (

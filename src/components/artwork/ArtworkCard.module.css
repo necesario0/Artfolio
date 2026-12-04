@@ -11,14 +11,22 @@
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 10px 20px rgba(0, 0, 0, 0.05), 0 20px 40px rgba(0, 0, 0, 0.1);
+/* Hover only where a pointer can hover, so a tap never leaves a card stuck up. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 10px 20px rgba(0, 0, 0, 0.05), 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
 }
 
 .card:has(.open:focus-visible) {
-  outline: 2px solid #000000;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
+}
+
+/* The ring is drawn on the card instead of around the title text. */
+.open:focus-visible {
+  outline: none;
 }
 
 .media {
@@ -37,7 +45,7 @@
 }
 
 .info {
-  padding: 1rem 1.25rem 1.15rem;
+  padding: 0.85rem 1.1rem 0.95rem;
 }
 
 .title {
@@ -73,26 +81,3 @@
   letter-spacing: 0.08em;
 }
 
-.tagList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.85rem;
-  list-style: none;
-}
-
-.tagBadge {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 1rem;
-  color: var(--accent-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .card:hover {
-    transition: none;
-    transform: none;
-  }
-}

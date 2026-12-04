@@ -47,6 +47,21 @@
   }
 }
 
+/* Gallery with one or two pieces: centered, larger than a third of the row. */
+@media (min-width: 600px) {
+  .fewTwo {
+    display: grid;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+}
+
+.fewOne {
+  display: flex;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
 /* Feature (home): wide lead column beside a narrower one, then one column. */
 @media (min-width: 700px) {
   .featureTwo {

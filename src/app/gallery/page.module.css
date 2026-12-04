@@ -75,15 +75,12 @@
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.filterButton:hover {
-  border-color: #000000;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-.filterButton:focus-visible {
-  outline: 2px solid #000000;
-  outline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .filterButton:hover {
+    border-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
 }
 
 .chipCount {
@@ -158,13 +155,58 @@
   color: #000000;
 }
 
-.clearFilterButton:focus-visible {
-  outline: 2px solid #000000;
-  outline-offset: 3px;
-}
-
 .wall {
   margin-bottom: 2rem;
+}
+
+/* After the wall: the two ways forward, as quiet label links over a hairline. */
+.nextSteps {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nextStepsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+}
+
+.nextStepsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  transition:
+    text-decoration-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nextStepsLink:hover {
+  gap: 0.9rem;
+  text-decoration-color: #000000;
+}
+
+.nextStepsArrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .emptyState {

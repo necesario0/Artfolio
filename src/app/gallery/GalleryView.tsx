@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import ArtworkCard from '@/components/artwork/ArtworkCard';
 import ArtworkWall from '@/components/artwork/ArtworkWall';
@@ -26,7 +27,7 @@ interface GalleryViewProps {
 export default function GalleryView({ artworks, selected, tags }: GalleryViewProps) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const [openArtwork, setOpenArtwork] = useState<Artwork | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const chipRowRef = useRef<HTMLDivElement>(null);
   const hasScrolledChips = useRef(false);
 
@@ -145,17 +146,38 @@ export default function GalleryView({ artworks, selected, tags }: GalleryViewPro
         className={styles.wall}
         artworks={visible}
         layout="gallery"
-        renderItem={(artwork) => (
-          <ArtworkCard
-            artwork={artwork}
-            sizes={SIZES}
-            onOpen={setOpenArtwork}
-            tags={filter.kind === 'tag' ? artwork.tags.filter((t) => t !== filter.tag) : artwork.tags}
-          />
+        renderItem={(artwork, index) => (
+          <ArtworkCard artwork={artwork} sizes={SIZES} onOpen={() => setOpenIndex(index)} />
         )}
       />
 
-      <Lightbox artwork={openArtwork} onClose={() => setOpenArtwork(null)} />
+      <nav className={styles.nextSteps} aria-label="After the gallery">
+        <div className={styles.nextStepsLinks}>
+          <Link href="/commission" className={styles.nextStepsLink}>
+            Commission a piece
+            <Arrow />
+          </Link>
+          <Link href="/contact#work" className={styles.nextStepsLink}>
+            Work with me
+            <Arrow />
+          </Link>
+        </div>
+      </nav>
+
+      <Lightbox
+        items={visible}
+        index={openIndex}
+        onIndexChange={setOpenIndex}
+        onClose={() => setOpenIndex(null)}
+      />
     </>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.nextStepsArrow}>
+      <path d="M4 12h15M13 6l6 6-6 6" />
+    </svg>
   );
 }
