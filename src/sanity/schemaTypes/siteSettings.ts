@@ -52,4 +52,8 @@ export const siteSettingsType = defineType({
       ],
     }),
   ],
+  // A singleton: without this the Studio titles it from its first field values.
+  preview: {
+    prepare: () => ({ title: 'Site Settings' }),
+  },
 })
