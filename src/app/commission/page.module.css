@@ -1,445 +1,668 @@
+/* Commission page. Tokens follow DESIGN.md ("The Quiet Gallery Wall"):
+   ink #1a1a1a, graphite #4a4a4a, ash #666, hairline rgba(0,0,0,.1), shell #f5f5f7. */
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 8rem 2rem 4rem;
+  padding: 8rem 2rem 6rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  min-height: 80vh;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 4rem;
+  row-gap: 3.5rem;
+  align-items: start;
 }
 
-/* Left Side: Interactive Carousel & Prices */
+/* Header: title and live status */
+.header {
+  grid-column: 1 / -1;
+  text-align: center;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.85rem;
+  color: var(--accent-color);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 40rem;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+.statusOpen,
+.statusClosed {
+  display: inline-block;
+  padding: 0.3rem 0.95rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  border: 1.5px solid var(--text-color);
+}
+
+.statusOpen {
+  background: var(--text-color);
+  color: var(--background-color);
+}
+
+.statusClosed {
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+.statusText {
+  text-align: center;
+}
+
+.reopeningNote {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text-color);
+}
+
+/* Shared section title (Title style in DESIGN.md) */
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  color: var(--text-color);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Left column: carousel and price sheet */
 .leftSide {
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: sticky;
-  top: 8rem;
-  height: fit-content;
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 0.1s;
+  min-width: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.carouselRegion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .carousel {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.5rem, 3vw, 1.5rem);
-  margin-bottom: 2rem;
+  gap: clamp(0.75rem, 3vw, 1.75rem);
   width: 100%;
-  position: relative;
-  perspective: 1000px;
+  min-height: clamp(200px, 48vw, 304px);
 }
 
-.box {
-  background: #eee;
+.frame {
+  display: inline-flex;
+  padding: 0;
   border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #f5f5f7;
+  color: inherit;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
   overflow: hidden;
-  will-change: transform, opacity;
+  line-height: 0;
+  flex-shrink: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.carouselImage {
+.frameImage {
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imagePlaceholder {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
+  min-width: 60px;
+  min-height: 80px;
 }
 
-.centerBox:hover .carouselImage {
-  transform: scale(1.05);
+.centerFrame {
+  border: 2px solid var(--text-color);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+  animation: spinIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards;
 }
 
-.clickHint {
-  font-size: 0.8rem;
-  color: #666;
-  margin-bottom: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 500;
+.centerFrame .frameImage {
+  max-width: min(300px, 50vw);
+  max-height: clamp(200px, 48vw, 300px);
 }
 
-.sideBox {
-  width: clamp(60px, 15vw, 100px);
-  height: clamp(80px, 20vw, 140px);
+.sideFrame {
   opacity: 0.4;
   transform: scale(0.9);
 }
 
-.sideBox:first-child {
-  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+.sideFrame .frameImage {
+  max-width: clamp(56px, 13vw, 100px);
+  max-height: clamp(80px, 20vw, 140px);
 }
 
-.sideBox:last-child {
-  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+.sideLeft {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.centerBox {
-  width: clamp(120px, 30vw, 180px);
-  height: clamp(160px, 45vw, 250px);
-  opacity: 1;
-  transform: scale(1.1);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  border: 2px solid var(--text-color);
-  z-index: 2;
-  animation: spinIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+.sideRight {
+  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
 }
 
-@keyframes spinIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.8) translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.1) translateY(0);
-  }
+.carouselNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  width: 100%;
 }
 
-@keyframes slideInLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-30px) scale(0.8);
-  }
-  100% {
-    opacity: 0.4;
-    transform: translateX(0) scale(0.9);
-  }
+.navButton {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: var(--background-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition:
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes slideInRight {
-  0% {
-    opacity: 0;
-    transform: translateX(30px) scale(0.8);
-  }
-  100% {
-    opacity: 0.4;
-    transform: translateX(0) scale(0.9);
-  }
+.tierCaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 11rem;
+  text-align: center;
 }
 
 .typeLabel {
   font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  font-size: clamp(1.15rem, 4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  margin-bottom: 2rem;
-  text-align: center;
+  /* Optical centering: trailing tracking after the last letter */
+  padding-left: 0.2em;
 }
 
-.priceList {
+.tierPosition {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #666666;
+  font-variant-numeric: tabular-nums;
+}
+
+.enlargeHint {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.priceSheet {
   width: 100%;
-  max-width: 300px;
+  max-width: 440px;
+  margin-top: 3rem;
+}
+
+.priceRows {
+  list-style: none;
+}
+
+.priceRows li {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 0.25rem 0;
+}
+
+.priceRow {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.85rem;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.priceRow[aria-pressed='true'] {
+  background: #f5f5f7;
+}
+
+.priceRow[aria-pressed='true'] .priceTier {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.priceTier {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.priceValues {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
 }
 
 .priceItem {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding-bottom: 0.5rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  white-space: nowrap;
 }
 
 .priceLabel {
-  font-weight: 500;
+  font-size: 0.85rem;
+  color: #666666;
 }
 
 .priceValue {
-  color: var(--accent-color);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-color);
 }
 
-.paymentInfo {
-  margin-top: 3rem;
+.priceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+  padding: 0 0.85rem;
+  font-size: 0.9rem;
+}
+
+.priceMeta div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.priceMeta dt {
+  color: #666666;
+}
+
+.priceMeta dd {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* Right column: how to order, do's and don'ts, terms */
+.rightSide {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  min-width: 0;
+  padding-left: 4rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.1rem;
+  height: 2.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 1rem 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-color);
+}
+
+.stepTitle {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 2.1rem;
+}
+
+.stepBody {
+  color: var(--accent-color);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.requestButton {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 1rem 2.5rem;
+  background-color: var(--text-color);
+  color: var(--background-color);
+  border: 1px solid var(--text-color);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  transition:
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.closedNotice {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #f5f5f7;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.closedNotice a,
+.termsLink a,
+.emptyState a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.paymentInfo {
+  margin-top: 1rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  width: fit-content;
 }
 
 .paymentLogo {
   width: 24px;
   height: 24px;
-  color: #003087; /* PayPal Blue */
 }
 
 .paymentHandle {
   font-weight: 500;
-  font-size: 1.1rem;
-  letter-spacing: 0.05em;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
 }
 
-.requestButton {
-  margin-top: 2rem;
-  padding: 1rem 3rem;
-  background-color: var(--text-color);
-  color: var(--background-color);
-  text-decoration: none;
-  font-family: var(--font-serif);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  border: 1px solid var(--text-color);
-}
-
-.requestButton:hover {
-  background-color: transparent;
-  color: var(--text-color);
-}
-
-.navigationButtons {
-  display: none;
-}
-
-.navBtn {
-  background: none;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 0.5rem 1rem;
-  border-radius: 2rem;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  color: var(--text-color);
-}
-
-.navBtn:hover {
-  background: var(--text-color);
-  color: #fff;
-}
-
-.loadingContainer, .closedContainer {
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  grid-column: 1 / -1;
-}
-
-.closedContent {
-  text-align: center;
-  max-width: 500px;
-}
-
-.closedContent .title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 8vw, 3.5rem);
-  line-height: 1.1;
-  text-wrap: balance;
-  margin-bottom: 1.5rem;
-}
-
-.closedContent .message {
-  font-size: 1.1rem;
-  line-height: 1.6;
+.paymentName {
+  flex-basis: 100%;
+  font-size: 0.85rem;
   color: var(--accent-color);
-  margin-bottom: 2.5rem;
 }
 
-/* Lightbox Styles */
-.lightboxOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  cursor: zoom-out;
-  padding: 2rem;
-}
-
-.lightboxContent {
-  position: relative;
-  max-width: 90vw;
-  max-height: 90vh;
-}
-
-.lightboxImage {
-  max-width: 100%;
-  max-height: 90vh;
-  object-fit: contain;
-}
-
-.closeButton {
-  position: absolute;
-  top: -40px;
-  right: 0;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 2rem;
-  cursor: pointer;
-}
-
-/* Right Side: Terms of Service & Payment */
-.rightSide {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-left: 2rem;
-  border-left: 1px solid rgba(0,0,0,0.1);
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 0.2s;
-}
-
-.darkContainer {
-  background-color: #fff;
-  color: var(--text-color);
-  padding: 2rem;
-  border-radius: 20px;
-  width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: default;
-}
-
-.darkContainer:hover {
-  background-color: #000;
-  color: #fff;
-  transform: scale(1.05);
-  border-color: #000;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
-}
-
-.darkContainer:hover .sectionTitle {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
+.termsLink {
+  margin-top: 1.5rem;
+  padding-left: 3.25rem;
+  font-size: 0.95rem;
 }
 
 .dosDontsWrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  margin-bottom: 1.5rem;
 }
 
-.columnGrid {
-  display: grid;
-  grid-template-columns: 1fr; /* Stacked inside individual containers */
-  gap: 1rem;
+.panel {
+  background: var(--background-color);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem 1.75rem;
+}
+
+.list {
+  list-style-type: '• ';
+  padding-left: 1.1rem;
+}
+
+.list li {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.45rem;
+  color: var(--text-color);
+}
+
+.list li:last-child {
+  margin-bottom: 0;
+}
+
+.gloss {
+  display: block;
+  color: #666666;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.terms .list li,
+.termsText {
+  color: var(--accent-color);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.terms .sectionTitle:not(:first-child) {
+  margin-top: 2.5rem;
 }
 
 .paymentGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 1rem;
+  gap: 1.5rem 2rem;
 }
 
-.sectionTitle {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding-bottom: 0.5rem;
+.subTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 0.5rem;
   color: var(--text-color);
 }
 
-.sectionTitleLight {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding-bottom: 0.5rem;
-  color: var(--text-color);
+/* Empty state (no tiers in Sanity yet) */
+.emptyState {
+  grid-column: 1 / -1;
+  max-width: 34rem;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--accent-color);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.list {
-  list-style-type: "• ";
-  padding-left: 1.2rem;
+/* Lightbox (native dialog) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   margin: 0;
+  padding: 4.5rem 1.5rem 2rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: zoom-out;
 }
 
-.list li {
-  margin-bottom: 0.5rem;
-  line-height: 1.4;
-  font-size: 0.9rem;
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.generalTerms {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-color);
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.9);
 }
 
-.generalTerms h3 {
-  font-family: var(--font-serif);
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+.lightboxContent {
+  position: relative;
+  cursor: default;
+  line-height: 0;
 }
 
-@media (max-width: 968px) {
-  .container {
-    grid-template-columns: 1fr;
-    padding: 7rem 1.5rem 4rem;
-  }
-  
-  .leftSide {
-    position: relative;
-    top: 0;
-    margin-bottom: 2rem;
-    width: 100%;
+.lightboxImage {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(90vw, 1600px);
+  max-height: calc(100dvh - 7rem);
+  object-fit: contain;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: -3.5rem;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightboxClose:focus-visible {
+  outline-color: #fff;
+}
+
+/* Hover only where a real pointer can hover, so taps never leave sticky states */
+@media (hover: hover) and (pointer: fine) {
+  .centerFrame:hover .frameImage {
+    transform: scale(1.04);
   }
 
-  .rightSide {
-    border-left: none;
-    padding-left: 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    padding-top: 4rem;
+  .sideFrame:hover {
+    opacity: 0.7;
   }
 
-  .columnGrid {
-    grid-template-columns: 1fr;
+  .navButton:hover {
+    border-color: var(--text-color);
+    background: var(--text-color);
+    color: var(--background-color);
   }
 
-  .dosDontsWrapper {
-    grid-template-columns: 1fr;
+  .priceRow:hover {
+    background: #f5f5f7;
+  }
+
+  .requestButton:hover {
+    background-color: transparent;
+    color: var(--text-color);
+  }
+
+  .lightboxClose:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
   }
 }
 
-@media (max-width: 500px) {
-  .container {
-    padding: 6rem 1rem 3rem;
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
   }
-
-  .carousel {
-    gap: 0.5rem;
-  }
-
-  .typeLabel {
-    font-size: 1.2rem;
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
-@media (max-width: 400px) {
-  .carousel {
-    gap: 0.25rem;
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.8);
   }
-
-  .sideBox {
-    width: 60px;
-    height: 85px;
+  to {
+    opacity: 0.4;
+    transform: translateX(0) scale(0.9);
   }
+}
 
-  .centerBox {
-    width: 120px;
-    height: 170px;
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px) scale(0.8);
+  }
+  to {
+    opacity: 0.4;
+    transform: translateX(0) scale(0.9);
   }
 }
 
@@ -451,5 +674,63 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 968px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 7rem 1.5rem 4rem;
+    row-gap: 3rem;
+  }
+
+  .rightSide {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 7rem 1rem 3rem;
+  }
+
+  .dosDontsWrapper,
+  .paymentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    padding-left: 2.85rem;
+  }
+
+  .termsLink {
+    padding-left: 2.85rem;
+  }
+
+  .requestButton {
+    padding: 1rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .leftSide,
+  .rightSide,
+  .centerFrame,
+  .sideLeft,
+  .sideRight {
+    animation: none;
+  }
+
+  .frame,
+  .frameImage,
+  .navButton,
+  .priceRow,
+  .requestButton,
+  .lightboxClose {
+    transition: none;
   }
 }

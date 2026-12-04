@@ -1,264 +1,293 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { urlFor } from '@/sanity/lib/image';
+import type { CommissionTier } from '@/lib/siteSettings';
+import type { OrderStep } from '@/lib/siteContent';
+import CommissionLightbox from './CommissionLightbox';
 import styles from './page.module.css';
 
-interface SanityImage {
-  _type: 'image';
-  asset: {
-    _ref: string;
-    _type: 'reference';
-  };
-  alt?: string;
-}
-
-interface Pricing {
-  label: string;
-  value: string;
-}
-
-interface CommissionType {
-  _id: string;
-  name: string;
-  image: SanityImage;
-  prices: Pricing[];
-  order: number;
-}
-
 interface CommissionClientProps {
-  settings: { commissionsOpen: boolean };
-  types: CommissionType[];
+  tiers: CommissionTier[];
+  commissionsOpen: boolean;
+  orderSteps: OrderStep[];
+  paypalHandle: string;
+  paymentAccountName?: string;
+  currency?: string;
+  turnaround?: string;
+  xHandle: string;
+  terms: ReactNode;
 }
 
-export default function CommissionClient({ settings, types }: CommissionClientProps) {
+const FALLBACK_SIZE = { width: 600, height: 900 };
+
+function sizeOf(tier: CommissionTier) {
+  return tier.dimensions?.width && tier.dimensions?.height ? tier.dimensions : FALLBACK_SIZE;
+}
+
+function TierImage({ tier, width, className, sizes, priority }: {
+  tier: CommissionTier;
+  width: number;
+  className: string;
+  sizes: string;
+  priority?: boolean;
+}) {
+  if (!tier.image) return <span className={styles.imagePlaceholder} aria-hidden="true" />;
+  const size = sizeOf(tier);
+  return (
+    <Image
+      src={urlFor(tier.image).width(width).fit('max').url()}
+      alt=""
+      width={size.width}
+      height={size.height}
+      className={className}
+      sizes={sizes}
+      preload={priority}
+    />
+  );
+}
+
+function Chevron({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d={direction === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+    </svg>
+  );
+}
+
+export default function CommissionClient({
+  tiers,
+  commissionsOpen,
+  orderSteps,
+  paypalHandle,
+  paymentAccountName,
+  currency,
+  turnaround,
+  xHandle,
+  terms,
+}: CommissionClientProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
-  const nextItem = () => {
-    if (!types.length) return;
-    setActiveIndex((prev) => (prev + 1) % types.length);
-  };
-  const prevItem = () => {
-    if (!types.length) return;
-    setActiveIndex((prev) => (prev - 1 + types.length) % types.length);
-  };
+  const count = tiers.length;
+  const current = tiers[activeIndex];
+  const showSides = count >= 3;
+  const leftTier = tiers[(activeIndex - 1 + count) % count];
+  const rightTier = tiers[(activeIndex + 1) % count];
 
-  // Handle Commissions Closed state
-  if (settings?.commissionsOpen === false) {
-    return (
-      <div className={styles.closedContainer}>
-        <div className={styles.closedContent}>
-          <h1 className={styles.title}>Commissions Closed</h1>
-          <p className={styles.message}>
-            I am not currently accepting new commission requests. 
-            Please check back later or follow my social media for updates on when they will re-open!
-          </p>
-          <Link href="/" className={styles.requestButton}>Back to Home</Link>
-        </div>
-      </div>
-    );
-  }
+  const go = useCallback((delta: number) => {
+    setActiveIndex((prev) => (prev + delta + count) % count);
+  }, [count]);
 
-  if (!types.length) {
-    return (
-      <div className={styles.loadingContainer}>
-        <p>No commission types found. Please add some in Sanity Studio!</p>
-      </div>
-    );
-  }
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
 
-  const currentType = types[activeIndex];
-  const leftType = types[(activeIndex - 1 + types.length) % types.length];
-  const rightType = types[(activeIndex + 1) % types.length];
+  const requestHref = `/contact?tier=${encodeURIComponent(current.name)}#commissions`;
+  const currentSize = sizeOf(current);
+  // The request button sits under the second step and payment details under the last,
+  // so clients only see where to pay after the request step.
+  const requestStepIndex = Math.min(1, orderSteps.length - 1);
+  const paymentStepIndex = orderSteps.length - 1;
 
   return (
     <>
-      {/* LEFT SIDE: Interactive Slider */}
-      <div 
-        className={styles.leftSide}
-        style={{ animationName: 'none', opacity: 1, transform: 'none' }}
-      >
-        <p className={styles.clickHint}>Click photo to view full image</p>
-        <div className={styles.carousel} key={currentType._id}>
-          {/* Left Box (Fade) - Click to navigate PREV */}
-          <div 
-            className={`${styles.box} ${styles.sideBox} ${styles.left}`} 
-            onClick={prevItem}
-          >
-            {leftType.image && (
-              <Image 
-                src={urlFor(leftType.image).width(300).url()} 
-                alt={leftType.name} 
-                width={300}
-                height={450}
-                className={styles.carouselImage} 
-                sizes="(max-width: 600px) 60px, (max-width: 900px) 100px, 150px"
-              />
-            )}
-          </div>
-
-          {/* Center Box (Focus) - Click to ZOOM IN */}
-          <div 
-            className={`${styles.box} ${styles.centerBox}`}
-            onClick={() => setSelectedImage(urlFor(currentType.image).url())}
-          >
-            {currentType.image && (
-              <Image 
-                src={urlFor(currentType.image).width(600).url()} 
-                alt={currentType.name} 
-                width={600}
-                height={900}
-                className={styles.carouselImage} 
-                priority
-                sizes="(max-width: 600px) 120px, (max-width: 900px) 180px, 300px"
-              />
-            )}
-          </div>
-
-          {/* Right Box (Fade) - Click to navigate NEXT */}
-          <div 
-            className={`${styles.box} ${styles.sideBox}`} 
-            onClick={nextItem}
-          >
-            {rightType.image && (
-              <Image 
-                src={urlFor(rightType.image).width(300).url()} 
-                alt={rightType.name} 
-                width={300}
-                height={450}
-                className={styles.carouselImage} 
-                sizes="(max-width: 600px) 60px, (max-width: 900px) 100px, 150px"
-              />
-            )}
-          </div>
-        </div>
-
-        <h2 className={styles.typeLabel}>{currentType.name}</h2>
-
-        <div className={styles.priceList}>
-          {currentType.prices?.map((item, index) => (
-            <div key={index} className={styles.priceItem}>
-              <span className={styles.priceLabel}>{item.label}</span>
-              <span className={styles.priceValue}>{item.value}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className={styles.paymentInfo}>
-          <Image 
-            src="/paypal-logo.png" 
-            alt="PayPal" 
-            width={24}
-            height={24}
-            className={styles.paymentLogo} 
-          />
-          <span className={styles.paymentHandle}>@epicswagcat</span>
-        </div>
-
-        <Link href="/contact" className={styles.requestButton}>
-          Request Commission
-        </Link>
-      </div>
-
-      {/* RIGHT SIDE: Terms, Do's & Don'ts, Payment */}
-      <div className={styles.rightSide}>
-        {/* Do's & Don'ts Row */}
-        <div className={styles.dosDontsWrapper}>
-          {/* Do's Individual Dark Container */}
-          <div className={styles.darkContainer}>
-            <h3 className={`${styles.sectionTitle} ${styles.dos}`}>DO&apos;S</h3>
-            <ul className={styles.list}>
-              <li>Original Characters</li>
-              <li>Fanart</li>
-              <li>Kemonomimi</li>
-              <li>Ships</li>
-              <li>Yumeship</li>
-              <li>Semi-NSFW</li>
-            </ul>
-          </div>
-
-          {/* Don'ts Individual Dark Container */}
-          <div className={styles.darkContainer}>
-            <h3 className={`${styles.sectionTitle} ${styles.donts}`}>DON&apos;TS</h3>
-            <ul className={styles.list}>
-              <li>Full NSFW</li>
-              <li>Gore</li>
-              <li>Furry</li>
-              <li>Mecha</li>
-              <li>Overly complicated designs</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* General Terms & Revisions (Standard Theme) */}
-        <div className={styles.generalTerms}>
-          <h3 className={styles.sectionTitleLight}>GENERAL TERMS</h3>
-          <ul className={styles.list}>
-            <li>No refunds once the sketch phase has started.</li>
-            <li>Redistributing or claiming my work as your own is prohibited.</li>
-            <li>My artwork may not be used for AI training or NFTs.</li>
-            <li>Please credit me as the artist when posting online.</li>
-            <li>I reserve the right to decline commissions for any reason.</li>
-          </ul>
-
-          <h3 className={styles.sectionTitleLight}>PAYMENT</h3>
-          <div className={styles.paymentGrid}>
-            <div>
-              <h4 style={{ marginBottom: '0.5rem', fontWeight: '600', fontSize: '0.9rem' }}>Non-Animated</h4>
-              <ul className={styles.list}>
-                <li>Full payment is required before I start the commission.</li>
-              </ul>
-            </div>
-            <div>
-              <h4 style={{ marginBottom: '0.5rem', fontWeight: '600', fontSize: '0.9rem' }}>Animated</h4>
-              <ul className={styles.list}>
-                <li>50% upfront before rough animation</li>
-                <li>Remaining 50% before coloring/rendering/compositing</li>
-              </ul>
-            </div>
-          </div>
-
-          <h3 className={styles.sectionTitleLight}>REVISIONS</h3>
-          <ul className={styles.list}>
-            <li>Revisions are limited to minor adjustments only.</li>
-            <li>Up to 3 free revisions during the sketch phase.</li>
-            <li>Up to 2 free color correction revisions.</li>
-            <li>Major changes or requests for unspecified elements will not be accepted.</li>
-          </ul>
-
-          <h3 className={styles.sectionTitleLight}>DEADLINES</h3>
-          <p>Delivery times may vary depending on the commission type, complexity, content, and queue order.</p>
-
-          <h3 className={styles.sectionTitleLight}>INTELLECTUAL PROPERTY RIGHTS</h3>
-          <ul className={styles.list}>
-            <li>I retain full copyright ownership of the artwork.</li>
-            <li>Finished commissions may be displayed in my portfolio and on my social media pages.</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* LIGHTBOX MODAL (Moved here to be outside layout column stacking contexts) */}
-      {selectedImage && (
-        <div 
-          className={styles.lightboxOverlay}
-          onClick={() => setSelectedImage(null)}
+      <div className={styles.leftSide}>
+        <section
+          className={styles.carouselRegion}
+          aria-roledescription="carousel"
+          aria-label="Commission examples"
+          onKeyDown={(event) => {
+            if (count < 2) return;
+            if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              go(-1);
+            } else if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              go(1);
+            }
+          }}
+          onTouchStart={(event) => {
+            touchStartX.current = event.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStartX.current;
+            touchStartX.current = null;
+            const end = event.changedTouches[0]?.clientX;
+            if (start == null || end == null || count < 2) return;
+            if (Math.abs(end - start) > 40) go(end < start ? 1 : -1);
+          }}
         >
-          <div className={styles.lightboxContent}>
-            <button className={styles.closeButton}>&times;</button>
-            <Image
-              src={selectedImage}
-              alt="Enlarged commission example"
-              width={1600}
-              height={1600}
-              className={styles.lightboxImage}
-              sizes="100vw"
-            />
+          <div className={styles.carousel} key={current._id}>
+            {showSides && (
+              <button
+                type="button"
+                className={`${styles.frame} ${styles.sideFrame} ${styles.sideLeft}`}
+                onClick={() => go(-1)}
+                aria-label={`Previous: ${leftTier.name}`}
+                tabIndex={-1}
+              >
+                <TierImage tier={leftTier} width={300} className={styles.frameImage} sizes="100px" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              className={`${styles.frame} ${styles.centerFrame}`}
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`View the ${current.name} example full size`}
+            >
+              <TierImage
+                tier={current}
+                width={700}
+                className={styles.frameImage}
+                sizes="(max-width: 600px) 60vw, 320px"
+                priority
+              />
+            </button>
+
+            {showSides && (
+              <button
+                type="button"
+                className={`${styles.frame} ${styles.sideFrame} ${styles.sideRight}`}
+                onClick={() => go(1)}
+                aria-label={`Next: ${rightTier.name}`}
+                tabIndex={-1}
+              >
+                <TierImage tier={rightTier} width={300} className={styles.frameImage} sizes="100px" />
+              </button>
+            )}
           </div>
-        </div>
-      )}
+
+          <div className={styles.carouselNav}>
+            {count > 1 && (
+              <button type="button" className={styles.navButton} onClick={() => go(-1)} aria-label="Previous tier">
+                <Chevron direction="left" />
+              </button>
+            )}
+            <p className={styles.tierCaption} aria-live="polite">
+              <span className={styles.typeLabel}>{current.name}</span>
+              {count > 1 && (
+                <span className={styles.tierPosition}>
+                  <span className="visually-hidden">Tier </span>
+                  {activeIndex + 1} / {count}
+                </span>
+              )}
+            </p>
+            {count > 1 && (
+              <button type="button" className={styles.navButton} onClick={() => go(1)} aria-label="Next tier">
+                <Chevron direction="right" />
+              </button>
+            )}
+          </div>
+          {current.image && <p className={styles.enlargeHint}>Select the image to see it full size</p>}
+        </section>
+
+        <section className={styles.priceSheet} aria-labelledby="price-sheet-heading">
+          <h2 id="price-sheet-heading" className={styles.sectionTitle}>
+            Price sheet
+          </h2>
+          <ul className={styles.priceRows}>
+            {tiers.map((tier, index) => (
+              <li key={tier._id}>
+                <button
+                  type="button"
+                  className={styles.priceRow}
+                  aria-pressed={index === activeIndex}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <span className={styles.priceTier}>{tier.name}</span>
+                  <span className={styles.priceValues}>
+                    {tier.prices.map((price, priceIndex) => (
+                      <span key={priceIndex} className={styles.priceItem}>
+                        {price.label && <span className={styles.priceLabel}>{price.label}</span>}
+                        <span className={styles.priceValue}>{price.value}</span>
+                      </span>
+                    ))}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {(currency || turnaround) && (
+            <dl className={styles.priceMeta}>
+              {currency && (
+                <div>
+                  <dt>Prices in</dt>
+                  <dd>{currency}</dd>
+                </div>
+              )}
+              {turnaround && (
+                <div>
+                  <dt>Typical turnaround</dt>
+                  <dd>{turnaround}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </section>
+      </div>
+
+      <div className={styles.rightSide}>
+        <section aria-labelledby="how-to-heading">
+          <h2 id="how-to-heading" className={styles.sectionTitle}>
+            How to order
+          </h2>
+          <ol className={styles.steps}>
+            {orderSteps.map((step, index) => (
+              <li key={index} className={styles.step}>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                {step.body && <p className={styles.stepBody}>{step.body}</p>}
+
+                {index === requestStepIndex &&
+                  (commissionsOpen ? (
+                    <Link href={requestHref} className={styles.requestButton}>
+                      Request {current.name}
+                    </Link>
+                  ) : (
+                    <p className={styles.closedNotice}>
+                      Requests are closed for now.{' '}
+                      <a href={`https://x.com/${xHandle}`} target="_blank" rel="noopener noreferrer">
+                        Follow @{xHandle} on X<span className="visually-hidden"> (opens in a new tab)</span>
+                      </a>{' '}
+                      to hear when they reopen, or browse the <Link href="/gallery">gallery</Link>.
+                    </p>
+                  ))}
+
+                {index === paymentStepIndex && (
+                  <div className={styles.paymentInfo}>
+                    <Image src="/paypal-logo.png" alt="PayPal" width={24} height={24} className={styles.paymentLogo} />
+                    <span className={styles.paymentHandle}>{paypalHandle}</span>
+                    {paymentAccountName && (
+                      <span className={styles.paymentName}>Payments go to {paymentAccountName}</span>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className={styles.termsLink}>
+            <a href="#terms">Read the full terms</a>
+          </p>
+        </section>
+
+        {terms}
+      </div>
+
+      <CommissionLightbox
+        image={
+          lightboxOpen && current.image
+            ? {
+                src: urlFor(current.image).width(1800).fit('max').url(),
+                alt: `${current.name} commission example`,
+                width: currentSize.width,
+                height: currentSize.height,
+              }
+            : null
+        }
+        onClose={closeLightbox}
+      />
     </>
   );
 }

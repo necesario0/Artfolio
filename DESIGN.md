@@ -10,7 +10,7 @@ colors:
   mist-gray: "#888888"
   shell-gray: "#f5f5f7"
   hairline: "rgba(0, 0, 0, 0.1)"
-  copied-green: "#059669"
+  copied-green: "#047857"
 typography:
   display:
     fontFamily: "Adlery Swash, cursive"
@@ -125,18 +125,18 @@ A strictly achromatic palette: white, near-black, and a ladder of grays, with on
 
 ### Primary
 - **Ink** (`ink`): the default text color of the whole site, headings, artist name, section titles, and the intended fill of the "Request Commission" button.
-- **Pure Black** (`pure-black`): the strongest mark on the page, reserved for emphasis and selection: the hero title and links, the active filter chip, the nav link underline, and the inverted Terms panel on hover.
+- **Pure Black** (`pure-black`): the strongest mark on the page, reserved for emphasis and selection: the hero title and links, the active filter chip, the nav link underline.
 
 ### Neutral
 - **Paper White** (`paper-white`): page background, cards, filter chips, and the loading-screen overlay. The hero image fades into it.
 - **Graphite** (`graphite`): long-form body text (the bio), nav links at rest, secondary detail text.
 - **Ash Gray** (`ash-gray`): quiet supporting text such as the artist location and carousel hints.
-- **Mist Gray** (`mist-gray`): the quietest text: artwork counts, credits, "click to copy" hints.
+- **Mist Gray** (`mist-gray`): the quietest decorative text, such as artwork counts. It fails 4.5:1 on white, so anything a visitor must read (credits, hints, captions) uses Ash Gray instead.
 - **Shell Gray** (`shell-gray`): the tinted well behind contact-card icons; it inverts to ink on hover.
 - **Hairline** (`hairline`): every divider and outline: price rows, section title rules, the commission page's center rule, payment box, carousel frames. Lighter variants (0.03 to 0.15 alpha black) appear in card outlines and chip borders.
 
 ### Functional
-- **Copied Green** (`copied-green`): only the "Copied!" confirmation on the Discord card. It is feedback, not decoration.
+- **Copied Green** (`copied-green`): only copy confirmations on the Contact page ("Copied" with a check icon), never color alone. It is feedback, not decoration; #047857 keeps it above 4.5:1 on white.
 
 ### Named Rules
 **The Art Owns the Color Rule.** No UI element carries a hue. Color on screen comes from the artwork, the hero painting, or a third-party logo; any new accent, tint, or colored button breaks the wall.
@@ -170,8 +170,8 @@ Pages are centered single columns sized to their content: 1200px for the navbar,
 
 - **Home:** a full-viewport hero (100dvh) with centered profile photo, name, subtitle, and two text links; then, when she has picked Selected Work, a "Selected work" strip at 1200px (an asymmetric two-column masonry, 7fr lead column beside a 5fr column, one column under 700px, ending in a "See all work" label link); then a centered bio section with generous vertical padding (clamp(4rem, 10vw, 8rem)).
 - **Gallery:** a single row of pill chips (centered when it fits, scrolling sideways with an edge fade when it does not), a status line (serif label, count, "Show all work" when a tag is active) over a hairline, then the masonry wall: 3 equal columns from 1000px, 2 from 600px, a single centered column of max 450px below. Items are placed into the shortest column in her order, so the order reads left to right across the top (not down the first column as CSS columns would); gutters clamp(1.25rem, 2vw, 1.75rem).
-- **Commission:** two equal columns with a 4rem gap; the left column (carousel, prices, payment, request button) is sticky at 8rem; the right column (terms, do's and don'ts) is separated by a hairline rule. Collapses to one column under 968px.
-- **Contact:** centered title and message over an auto-fit grid of cards (min 300px), single column under 768px.
+- **Commission:** a centered header ("Commissions" headline plus an Open/Closed status pill and optional reopening note) over two equal columns with a 4rem gap. The left column holds the carousel and the all-tier price sheet; the right column, separated by a hairline rule, holds the numbered "How to order" steps (request button under step 2, PayPal details under the payment step), then do's and don'ts and the terms. Nothing is sticky. Collapses to one column under 968px. When closed, everything stays visible and the request button is replaced by a closed notice.
+- **Contact:** centered title and message over two doors side by side (Commissions: status, what to send, a ready-to-copy request, Discord and X cards; Work inquiries: email, CV and portfolio links when set), single column under 900px. A hairline-separated sign-off closes the page: the signature, the developer credit line, and a compact Instagram pill.
 
 Fluid `clamp()` sizing is used throughout for type, gaps, and media so most scaling is continuous rather than stepped.
 
@@ -185,7 +185,6 @@ Depth is soft and layered. Surfaces float on white through stacked, very low-opa
 - **Glass Float** (`box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1)`): the navbar, paired with `backdrop-filter: blur(15px) saturate(180%)`.
 - **Chip Rest / Chip Hover / Chip Active** (`0 2px 10px rgba(0,0,0,0.04)` / `0 8px 20px rgba(0,0,0,0.08)` / `0 4px 15px rgba(0,0,0,0.2)`): gallery filter chips.
 - **Spotlight** (`box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2)`): the focused center image of the commission carousel.
-- **Panel Lift** (`box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15)`): the Terms panel when it inverts on hover.
 - **Portrait** (`box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1)`): the circular hero profile photo.
 
 ### Named Rules
@@ -222,10 +221,10 @@ A floating frosted-glass pill, the most distinctive UI element.
 ### Cards / Containers
 - **Artwork Card:** white, 16px radius, image on top at natural ratio (LQIP blur while loading), info block below (serif title, uppercase "medium · year · Animation / N pages" label, optional tag badges; the active tag and the home strip omit badges). Card Rest shadow; on hover it lifts 4px and takes Card Lifted. The title is a button whose hit area covers the card; keyboard focus draws a 2px black ring around the card. Videos are muted loops that load nothing until on screen and play only while visible (never under reduced motion).
 - **Contact Card:** white, 16px radius, 1.5rem by 2rem padding, a 60px shell-gray icon well beside an uppercase platform label and a serif handle. Hover scales to 1.03, lifts its shadow, and inverts the icon well to ink with a white icon.
-- **Terms Panel:** white, 20px radius, hairline border, 2rem padding; on hover it inverts to black with white text, scales to 1.05, and takes Panel Lift.
+- **Terms Panel:** white, 20px radius, hairline border, 1.5rem by 1.75rem padding. Static: it is not interactive, so it does not react to hover.
 
 ### Commission Carousel (signature component)
-Three framed images in a row with perspective: the outer two are small, 40% opacity, and scaled to 0.9, and clicking them navigates; the center one is larger, scaled to 1.1, outlined in ink, with the Spotlight shadow, and opens the full image in the lightbox. Items animate in (sides slide in from their edge, center rises and scales). Beneath it: the tier name in widely tracked serif caps, then a price list of label and value rows separated by hairlines.
+Three framed images in a row: the outer two are small, 40% opacity, and scaled to 0.9 (hidden when there are fewer than three tiers), and clicking them navigates; the center one is larger, outlined in ink, with the Spotlight shadow, and opens the full image in the lightbox. Frames hug each example at its natural aspect ratio on a shell-gray ground; nothing is cropped. Items animate in (sides slide in from their edge, center rises and scales). Beneath it: 44px round prev/next buttons around the tier name in widely tracked serif caps and an "n / total" position; arrow keys and swipe also navigate. Below that, the price sheet lists every tier as a selectable row (serif name, label and value), the current tier tinted shell-gray and underlined.
 
 ### Lightbox
 A native modal dialog over a 90% black backdrop with a zoom-out cursor (focus moves in, Escape closes, focus returns to the card, page scroll locks); the artwork is contained within 90vw by 85vh, a 44px white close icon sits above it, and storybook entries add round prev/next arrows and an uppercase page indicator below. Shared by Home and Gallery.
