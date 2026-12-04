@@ -1,0 +1,65 @@
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) 2rem clamp(1rem, 3vw, 2rem);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.allLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 44px;
+  margin: clamp(2.25rem, 5vw, 3.25rem) auto 0;
+  padding: 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000000;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  transition:
+    text-decoration-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.allLink:hover {
+  gap: 0.9rem;
+  text-decoration-color: #000000;
+}
+
+.allLink:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

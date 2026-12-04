@@ -1,7 +1,8 @@
-import type {StructureResolver} from 'sanity/structure'
+import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
+import type { StructureResolver } from 'sanity/structure'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
-export const structure: StructureResolver = (S) =>
+export const structure: StructureResolver = (S, context) =>
   S.list()
     .title('Content')
     .items([
@@ -14,9 +15,7 @@ export const structure: StructureResolver = (S) =>
             .documentId('siteSettings')
         ),
       S.divider(),
-      // Standard List Items
-      S.documentTypeListItem('artwork').title('Artworks'),
+      // Drag to reorder: this order is the gallery's "All" order and each tag's order.
+      orderableDocumentListDeskItem({ type: 'artwork', title: 'Artworks', S, context }),
       S.documentTypeListItem('commission').title('Commission Types'),
-      // Filter out singletons from the main list if needed, 
-      // but here we manually listed everything we want.
     ])
