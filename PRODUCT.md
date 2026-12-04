@@ -26,8 +26,8 @@ A single artist's own site, covering both sides of her practice: still illustrat
 ## Operating Context
 
 - **Home** - hero with name and role ("Illustrator & Animator"), links to Gallery and, when open, Commission; an "About the Artist" bio with her software tools.
-- **Gallery** (`/gallery`) - filterable by tags (multi-select, OR logic); tags come from the artwork data. Each artwork has title, medium, year, optional description, and is one of three media types: image, video (MP4/MOV with poster image), or storybook (multiple pages viewed in sequence in the lightbox).
-- **Commission** (`/commission`) - carousel of commission types with example images and pricing labels and values; general terms, do's and don'ts, and payment info (PayPal). A closed state replaces the page when commissions are off.
+- **Gallery** (`/gallery`) - filterable by tags (currently one tag at a time); tags come from the artwork data. Each artwork has title, medium, year, optional description, and is one of three media types: image, video (MP4/MOV with poster image), or storybook (multiple pages viewed in sequence in the lightbox).
+- **Commission** (`/commission`) - carousel of commission types with example images and pricing labels and values; general terms, do's and don'ts, and payment info (PayPal). A closed state replaces the page when commissions are off. Decided 2026-12-05: when closed, the tiers and prices stay visible under a clear "Closed" label (with an optional reopening note) so clients can plan; today's implementation still hides them.
 - **Contact** (`/contact`) - Discord (copy handle), X/Twitter, and the site developer's Instagram.
 - **Sanity Studio** (`/studio`) - where the artist edits artwork, commission types, and the site-wide "Commissions Open" toggle. Changes go live without a redeploy.
 
@@ -37,7 +37,7 @@ A single artist's own site, covering both sides of her practice: still illustrat
 - All artwork, commission tiers, prices, and the commissions open/closed state must stay editable in Sanity Studio by a non-developer. Hardcoding content that she would need to change is not acceptable.
 - Scope of work shown: digital illustration and animation are the highlight. Tattoo work is a secondary part of her practice: it may appear in the gallery (there is a Tattoo tag) and in the bio, but it should not lead the home page, the gallery's first impression, or the commission offering for now. Whether tattoos become a bookable service is undecided.
 - Typefaces in the repo are trial files (Adlery Pro / Adlery Swash trial, Adlery under a CC BY-NC license, plus The Seasons). Whether they are licensed for a site that sells commissions is unresolved.
-- Open decision: how commission requests arrive. Today "Request Commission" links to the Contact page (Discord / X DMs). An on-site request form has not been ruled in or out.
+- Open decision: how commission requests arrive. Today "Request Commission" links to the Contact page (Discord / X DMs). An on-site request form has not been ruled in or out; deliberately deferred on 2026-12-05.
 - The bio's profile picture is still a placeholder icon.
 
 ## Brand Commitments
