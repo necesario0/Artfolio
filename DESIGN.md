@@ -168,8 +168,8 @@ A strictly achromatic palette: white, near-black, and a ladder of grays, with on
 
 Pages are centered single columns sized to their content: 1200px for the navbar, commission page, and contact page; 1400px for the gallery; 800px for the bio and contact card grid; 600px for short messages. Every page except the home hero starts with 8rem of top padding (6rem under 900 to 768px, 5rem under 600px) so content clears the floating navbar. Side padding is 2rem on desktop, 1 to 1.5rem on mobile.
 
-- **Home:** a full-viewport hero (100dvh) with centered profile photo, name, subtitle, and two text links; then a centered bio section with generous vertical padding (clamp(4rem, 10vw, 8rem)).
-- **Gallery:** a centered pill filter bar that starts vertically centered in a 35vh block and settles above the grid once a tag is chosen; a masonry grid built with CSS columns (3 columns at 300px min, 2 under 900px, a single centered column of max 450px under 600px), 1.5rem gutters.
+- **Home:** a full-viewport hero (100dvh) with centered profile photo, name, subtitle, and two text links; then, when she has picked Selected Work, a "Selected work" strip at 1200px (an asymmetric two-column masonry, 7fr lead column beside a 5fr column, one column under 700px, ending in a "See all work" label link); then a centered bio section with generous vertical padding (clamp(4rem, 10vw, 8rem)).
+- **Gallery:** a single row of pill chips (centered when it fits, scrolling sideways with an edge fade when it does not), a status line (serif label, count, "Show all work" when a tag is active) over a hairline, then the masonry wall: 3 equal columns from 1000px, 2 from 600px, a single centered column of max 450px below. Items are placed into the shortest column in her order, so the order reads left to right across the top (not down the first column as CSS columns would); gutters clamp(1.25rem, 2vw, 1.75rem).
 - **Commission:** two equal columns with a 4rem gap; the left column (carousel, prices, payment, request button) is sticky at 8rem; the right column (terms, do's and don'ts) is separated by a hairline rule. Collapses to one column under 968px.
 - **Contact:** centered title and message over an auto-fit grid of cards (min 300px), single column under 768px.
 
@@ -213,11 +213,11 @@ A floating frosted-glass pill, the most distinctive UI element.
 - **Lightbox Arrows:** 50px circles of 10% white with a 20% white border on the dark overlay; brighten and scale to 1.1 on hover.
 
 ### Chips
-- **Filter Chips:** white pills (3rem radius) with a 1.5px faint border, 500 weight at clamp(1rem, 2.2vw, 1.2rem), Chip Rest shadow. Hover lifts 2px with a black border. Selected chips invert to solid black with white text. Multiple can be selected.
+- **Filter Chips:** white pills (3rem radius) with a 1.5px faint border, Inter 500 at 0.875rem, a mist-weight count (0.75rem, #666, tabular numerals; 72% white on the active chip), Chip Rest shadow. Hover lifts 2px with a black border. The active chip inverts to solid black with white text. One chip is active at a time.
 - **Tag Badges:** small passive pills on artwork cards, 5% black fill, 0.75rem graphite text.
 
 ### Cards / Containers
-- **Artwork Card:** white, 16px radius, image on top at natural ratio, 1.25rem info block below (serif title, uppercase medium and year label, tag badges). Card Rest shadow; on hover it scales to 1.05 and takes Card Lifted.
+- **Artwork Card:** white, 16px radius, image on top at natural ratio (LQIP blur while loading), info block below (serif title, uppercase "medium · year · Animation / N pages" label, optional tag badges; the active tag and the home strip omit badges). Card Rest shadow; on hover it lifts 4px and takes Card Lifted. The title is a button whose hit area covers the card; keyboard focus draws a 2px black ring around the card. Videos are muted loops that load nothing until on screen and play only while visible (never under reduced motion).
 - **Contact Card:** white, 16px radius, 1.5rem by 2rem padding, a 60px shell-gray icon well beside an uppercase platform label and a serif handle. Hover scales to 1.03, lifts its shadow, and inverts the icon well to ink with a white icon.
 - **Terms Panel:** white, 20px radius, hairline border, 2rem padding; on hover it inverts to black with white text, scales to 1.05, and takes Panel Lift.
 
@@ -225,13 +225,13 @@ A floating frosted-glass pill, the most distinctive UI element.
 Three framed images in a row with perspective: the outer two are small, 40% opacity, and scaled to 0.9, and clicking them navigates; the center one is larger, scaled to 1.1, outlined in ink, with the Spotlight shadow, and opens the full image in the lightbox. Items animate in (sides slide in from their edge, center rises and scales). Beneath it: the tier name in widely tracked serif caps, then a price list of label and value rows separated by hairlines.
 
 ### Lightbox
-A 90% black overlay with a zoom-out cursor; the artwork is contained within 90vw by 90vh, a white close mark sits above it, and storybook entries add round prev/next arrows and an uppercase page indicator below.
+A native modal dialog over a 90% black backdrop with a zoom-out cursor (focus moves in, Escape closes, focus returns to the card, page scroll locks); the artwork is contained within 90vw by 85vh, a 44px white close icon sits above it, and storybook entries add round prev/next arrows and an uppercase page indicator below. Shared by Home and Gallery.
 
 ### Loading Screen
 A full white overlay that shows the signature (Adlery Swash, clamp(3rem, 10vw, 6rem), ink) and fades out over 0.5s.
 
 ### Motion
-One easing defines the system: a long, soft ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`). Entrances fade up 20px over 0.8 to 1s, staggered by 0.1 to 0.2s; hover transitions run 0.25 to 0.4s on the same curve.
+One easing defines the system: a long, soft ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`). Entrances fade up 20px over 0.8 to 1s, staggered by 0.1 to 0.2s; hover transitions run 0.25 to 0.4s on the same curve. Gallery cards rise 28px from a 4px blur in a 45ms stagger whenever the filter changes; Home's strip cards make the same rise tied to scroll (scroll-driven, visible by default where unsupported). Reduced motion turns both off.
 
 ## Do's and Don'ts
 

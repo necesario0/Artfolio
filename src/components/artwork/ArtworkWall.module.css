@@ -1,0 +1,88 @@
+.wall {
+  --wall-gap: clamp(1.25rem, 2vw, 1.75rem);
+  width: 100%;
+}
+
+.columns {
+  display: none;
+  gap: var(--wall-gap);
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wall-gap);
+  min-width: 0;
+}
+
+.single {
+  display: none;
+  flex-direction: column;
+  gap: var(--wall-gap);
+}
+
+.cell {
+  min-width: 0;
+}
+
+/* Gallery: 3 columns, then 2, then one centered column. */
+@media (min-width: 1000px) {
+  .galleryThree {
+    display: grid;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 999.98px) {
+  .galleryTwo {
+    display: grid;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .gallerySingle {
+    display: flex;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}
+
+/* Feature (home): wide lead column beside a narrower one, then one column. */
+@media (min-width: 700px) {
+  .featureTwo {
+    display: grid;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .featureSingle {
+    display: flex;
+  }
+}
+
+/* Entrances start from the visible state: without animation support, nothing hides. */
+@media (prefers-reduced-motion: no-preference) {
+  .stagger .cell {
+    animation: cellRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(min(var(--i), 8) * 45ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* forwards, not both: before its range a cell keeps its visible resting style,
+       so full-page captures and jumps never show an empty wall. The switch to
+       the first frame happens while the cell is still below the fold. */
+    .scroll .cell {
+      animation: cellRise linear forwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes cellRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+}

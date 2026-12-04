@@ -25,11 +25,11 @@ A single artist's own site, covering both sides of her practice: still illustrat
 
 ## Operating Context
 
-- **Home** - hero with name and role ("Illustrator & Animator"), links to Gallery and, when open, Commission; an "About the Artist" bio with her software tools.
-- **Gallery** (`/gallery`) - filterable by tags (currently one tag at a time); tags come from the artwork data. Each artwork has title, medium, year, optional description, and is one of three media types: image, video (MP4/MOV with poster image), or storybook (multiple pages viewed in sequence in the lightbox).
+- **Home** - hero with name and role ("Illustrator & Animator"), links to Gallery and, when open, Commission; a "Selected work" strip (the first 6 pieces of her Selected Work list, animations looping muted while on screen, each opening a lightbox in place, then "See all work"); an "About the Artist" bio with her software tools. The strip is hidden while the list is empty.
+- **Gallery** (`/gallery`) - opens on her Selected Work (or on all work when she has not picked any). A single row of chips (Selected, All, then tags with counts) narrows the wall one tag at a time; the active chip is in the URL (`?tag=`, `?view=all`). Order is hers: the drag-and-drop Artworks list in the Studio; pieces she has not placed fall back to newest first with tattoo work last. Tag chip order comes from "Gallery Tag Order" in Site Settings, then alphabetical with Tattoo last. Each artwork has title, medium, year, optional description, and is one of three media types: image, video (MP4/MOV with poster image), or storybook (multiple pages viewed in sequence in the lightbox).
 - **Commission** (`/commission`) - carousel of commission types with example images and pricing labels and values; general terms, do's and don'ts, and payment info (PayPal). A closed state replaces the page when commissions are off. Decided 2026-12-05: when closed, the tiers and prices stay visible under a clear "Closed" label (with an optional reopening note) so clients can plan; today's implementation still hides them.
 - **Contact** (`/contact`) - Discord (copy handle), X/Twitter, and the site developer's Instagram.
-- **Sanity Studio** (`/studio`) - where the artist edits artwork, commission types, and the site-wide "Commissions Open" toggle. Changes go live without a redeploy.
+- **Sanity Studio** (`/studio`) - where the artist edits artwork (and drags it into order), commission types, and Site Settings: the "Commissions Open" toggle, the Selected Work list, and the gallery tag order. Videos must be MP4 or WebM (other formats do not play on iPhone or Safari). Changes go live without a redeploy.
 
 ## Capabilities and Constraints
 
