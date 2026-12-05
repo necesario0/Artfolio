@@ -200,10 +200,12 @@ export default async function Home() {
             <p className={styles.doorText}>
               {commissionsOpen ? 'I am taking new requests.' : 'I am not taking new requests right now.'}
             </p>
-            <Link href="/commission" className={styles.doorLink}>
-              See tiers, prices and terms
-              <Arrow />
-            </Link>
+            {commissionsOpen && (
+              <Link href="/commission" className={styles.doorLink}>
+                See tiers, prices and terms
+                <Arrow />
+              </Link>
+            )}
           </div>
 
           <div className={styles.door}>

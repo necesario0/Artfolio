@@ -94,10 +94,16 @@ export default async function ContactPage({
               {commissionsOpen ? 'Open' : 'Closed'}
             </span>
             <span>
-              {commissionsOpen ? 'I am taking new requests. ' : 'I am not taking new requests right now. '}
-              <Link href="/commission" className={styles.inlineLink}>
-                See tiers, prices and terms
-              </Link>
+              {commissionsOpen ? (
+                <>
+                  I am taking new requests.{' '}
+                  <Link href="/commission" className={styles.inlineLink}>
+                    See tiers, prices and terms
+                  </Link>
+                </>
+              ) : (
+                'I am not taking new requests right now.'
+              )}
             </span>
           </p>
           {!commissionsOpen && reopeningNote && <p className={styles.reopeningNote}>{reopeningNote}</p>}

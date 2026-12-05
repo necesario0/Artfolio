@@ -25,13 +25,22 @@ export default async function CommissionPage() {
           <span className={styles.statusText}>
             {commissionsOpen
               ? 'I am taking new requests.'
-              : 'I am not taking new requests right now. The price sheet stays here so you can plan ahead.'}
+              : 'I am not taking new requests right now.'}
           </span>
         </p>
         {!commissionsOpen && reopeningNote && <p className={styles.reopeningNote}>{reopeningNote}</p>}
       </header>
 
-      {tiers.length === 0 ? (
+      {/* While closed, the tiers stay hidden until each one has a real example (decided 2026-12-05). */}
+      {!commissionsOpen ? (
+        <div className={styles.emptyState}>
+          <p>My commission tiers will be back here when requests reopen.</p>
+          <p>
+            In the meantime, take a look at the <Link href="/gallery">gallery</Link> or say hello on the{' '}
+            <Link href="/contact">contact page</Link>.
+          </p>
+        </div>
+      ) : tiers.length === 0 ? (
         <div className={styles.emptyState}>
           <p>My commission tiers will be posted here soon.</p>
           <p>
