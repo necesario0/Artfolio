@@ -1,25 +1,20 @@
 import { client } from '@/sanity/lib/client';
 import { ARTWORK_ORDER, ARTWORK_PROJECTION, orderTags, type Artwork } from '@/lib/artwork';
+import { getSiteSettings } from '@/lib/siteSettings';
 import GalleryView from './GalleryView';
 import styles from './page.module.css';
 
-export const revalidate = 0; // Always fetch fresh data
+// Rendered per request: the active category comes from the URL (?tag=, ?view=selected), and
+// reads go through Sanity's CDN. A failed request shows error.tsx.
+export const revalidate = 0;
 
-const GALLERY_QUERY = `{
-  "artworks": *[_type == "artwork"] | ${ARTWORK_ORDER} ${ARTWORK_PROJECTION},
-  "settings": *[_id == "siteSettings"][0]{
-    "selectedIds": selectedWork[]._ref,
-    galleryTagOrder
-  }
-}`;
-
-interface GalleryData {
-  artworks: Artwork[];
-  settings: { selectedIds: string[] | null; galleryTagOrder: string[] | null } | null;
-}
+const ARTWORKS_QUERY = `*[_type == "artwork"] | ${ARTWORK_ORDER} ${ARTWORK_PROJECTION}`;
 
 export default async function GalleryPage() {
-  const { artworks, settings } = await client.fetch<GalleryData>(GALLERY_QUERY);
+  const [artworks, settings] = await Promise.all([
+    client.fetch<Artwork[] | null>(ARTWORKS_QUERY).then((result) => result ?? []),
+    getSiteSettings(),
+  ]);
 
   const byId = new Map(artworks.map((artwork) => [artwork._id, artwork]));
   const selected = (settings?.selectedIds ?? [])
@@ -29,11 +24,7 @@ export default async function GalleryPage() {
   return (
     <main className={styles.container}>
       <h1 className={styles.title}>Art Gallery</h1>
-      <GalleryView
-        artworks={artworks}
-        selected={selected}
-        tags={orderTags(artworks, settings?.galleryTagOrder ?? [])}
-      />
+      <GalleryView artworks={artworks} selected={selected} tags={orderTags(artworks, settings?.galleryTagOrder ?? [])} />
     </main>
   );
 }

@@ -1,6 +1,17 @@
 import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 import { defineField, defineType } from 'sanity'
 
+// Read aloud to visitors who use a screen reader, in place of the picture.
+const altField = defineField({
+  name: 'alt',
+  title: 'Alternative text',
+  type: 'string',
+  description:
+    'Describe what the picture shows in one sentence, for visitors who cannot see it (e.g. "Two girls walking past a flowering fence at dusk"). Leave the title out; it is read already.',
+  validation: (Rule) =>
+    Rule.custom((alt) => (alt?.trim() ? true : 'A short description helps visitors who use a screen reader.')).warning(),
+})
+
 // Browsers (Safari and iOS in particular) only play these reliably.
 const PLAYABLE_VIDEO_TYPES = ['video/mp4', 'video/webm']
 
@@ -51,13 +62,14 @@ export const artworkType = defineType({
       options: {
         hotspot: true,
       },
+      fields: [altField],
       validation: (Rule) => Rule.required().error('A cover image is required.'),
     }),
     defineField({
       name: 'images',
       title: 'Storybook Pages',
       type: 'array',
-      of: [{ type: 'image', options: { hotspot: true } }],
+      of: [{ type: 'image', options: { hotspot: true }, fields: [altField] }],
       hidden: ({ document }) => document?.type !== 'storybook',
       description: 'Add multiple pages for your storybook.',
     }),
@@ -99,6 +111,8 @@ export const artworkType = defineType({
       name: 'description',
       title: 'Description',
       type: 'text',
+      rows: 3,
+      description: 'Optional. Shown under the piece when it is opened full size.',
     }),
     defineField({
       name: 'tags',

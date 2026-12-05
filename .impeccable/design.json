@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T00:00:00Z",
+  "generatedAt": "2026-12-05T12:00:00Z",
   "title": "Design System: chilovesyuu",
   "extensions": {
     "colorMeta": {
@@ -15,12 +15,20 @@
       "copied-green": { "role": "tertiary", "displayName": "Copied Green", "canonical": "#059669", "tonalRamp": ["#022c22", "#064e3b", "#047857", "#059669", "#34d399", "#6ee7b7", "#a7f3d0", "#ecfdf5"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Signature", "purpose": "The name chilovesyuu only: hero title and loading screen." },
-      "headline": { "displayName": "Headline", "purpose": "Page titles (Gallery, Get in Touch) and the artist name in the bio." },
-      "title": { "displayName": "Section Title", "purpose": "Uppercase tracked serif section titles with a hairline rule beneath." },
-      "artwork-title": { "displayName": "Artwork Title", "purpose": "Artwork names on cards, active category heading, contact handles." },
-      "body": { "displayName": "Body", "purpose": "Bio paragraphs and reading text in graphite, max width 800px. Inter, self-hosted via next/font." },
-      "label": { "displayName": "Label", "purpose": "Uppercase tracked UI labels: nav links, medium and year, platform names." }
+      "display": { "displayName": "Signature", "purpose": "The name chilovesyuu only: the hero title (the navbar uses the Wordmark step)." },
+      "headline": { "displayName": "Headline", "purpose": "Page titles: Art Gallery, Commissions, Get in Touch." },
+      "title": { "displayName": "Section Title", "purpose": "Uppercase tracked serif section titles with a hairline rule beneath (Commission and Contact)." },
+      "artwork-title": { "displayName": "Artwork Title", "purpose": "Artwork names on cards and in the lightbox caption, the gallery status label, contact handles, her name in the hero." },
+      "body": { "displayName": "Body", "purpose": "Bio paragraphs in graphite at a 680px measure, all set alike. Inter, self-hosted via next/font." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked UI labels: nav links and label links." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The navbar signature." },
+      "wordmark-mobile": { "displayName": "Wordmark (mobile)", "purpose": "The navbar signature under 768px." },
+      "section": { "displayName": "Section", "purpose": "Home section titles: Selected work, About the Artist, Get in Touch." },
+      "subhead": { "displayName": "Subhead", "purpose": "Door titles, order step titles and other in-section headings." },
+      "body-ui": { "displayName": "Body UI", "purpose": "Lists, steps and links at 1rem." },
+      "small": { "displayName": "Small", "purpose": "Terms, lightbox descriptions, the hero role line." },
+      "caption": { "displayName": "Caption", "purpose": "Uppercase artwork medium, year and kind; fact labels; lightbox meta." },
+      "micro": { "displayName": "Micro", "purpose": "Status pills: Open, Closed." }
     },
     "shadows": [
       { "name": "card-rest", "value": "0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05)", "purpose": "Artwork and contact cards at rest." },
@@ -30,15 +38,13 @@
       { "name": "chip-hover", "value": "0 8px 20px rgba(0, 0, 0, 0.08)", "purpose": "Filter chips on hover." },
       { "name": "chip-active", "value": "0 4px 15px rgba(0, 0, 0, 0.2)", "purpose": "Selected filter chip." },
       { "name": "spotlight", "value": "0 10px 40px rgba(0, 0, 0, 0.2)", "purpose": "Focused center image of the commission carousel." },
-      { "name": "panel-lift", "value": "0 30px 60px rgba(0, 0, 0, 0.15)", "purpose": "Terms panel when it inverts on hover." },
       { "name": "portrait", "value": "0 4px 15px rgba(0, 0, 0, 0.1)", "purpose": "Circular hero profile photo." }
     ],
     "motion": [
-      { "name": "ease-soft-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The system easing: entrances, hovers, navbar tuck, carousel." },
-      { "name": "ease-underline", "value": "cubic-bezier(0.165, 0.84, 0.44, 1)", "purpose": "Nav link underline draw." },
+      { "name": "ease-soft-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The system easing: entrances, hovers, navbar tuck, nav underline, mobile menu, carousel." },
       { "name": "duration-hover", "value": "0.3s", "purpose": "Hover transitions (0.25 to 0.4s)." },
-      { "name": "duration-nav", "value": "0.5s", "purpose": "Navbar tuck and loading screen fade." },
-      { "name": "duration-entrance", "value": "0.8s", "purpose": "Fade-up entrances (20px rise), 1s on the home hero, staggered 0.1 to 0.2s." }
+      { "name": "duration-nav", "value": "0.5s", "purpose": "Navbar tuck." },
+      { "name": "duration-entrance", "value": "0.8s", "purpose": "Entrances rise 20px from a visible resting state (keyframes from-only), 1s on the home hero, staggered 0.1 to 0.2s. Under reduced motion one global rule lands every animation and transition in its final state." }
     ],
     "breakpoints": [
       { "name": "xs", "value": "380px" },
@@ -46,7 +52,7 @@
       { "name": "md", "value": "768px" },
       { "name": "lg", "value": "900px" },
       { "name": "commission-stack", "value": "968px" },
-      { "name": "lightbox-arrows", "value": "1100px" }
+      { "name": "lightbox-arrows", "value": "900px" }
     ]
   },
   "components": [
@@ -54,9 +60,9 @@
       "name": "Floating Glass Navbar",
       "kind": "nav",
       "refersTo": "nav-pill",
-      "description": "Fixed frosted-glass pill with uppercase tracked links and a left-to-right underline on hover.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">chilovesyuu</a><ul class=\"ds-nav-links\"><li><a href=\"#\">Home</a></li><li><a href=\"#\">Gallery</a></li><li><a href=\"#\">Commission</a></li><li><a href=\"#\">Contact</a></li></ul></nav>",
-      "css": ".ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 3rem; background: rgba(255,255,255,0.2); -webkit-backdrop-filter: blur(15px) saturate(180%); backdrop-filter: blur(15px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-nav-logo { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.15em; color: #1a1a1a; text-decoration: none; } .ds-nav-links { display: flex; list-style: none; gap: 2.5rem; margin: 0; padding: 0; } .ds-nav-links a { position: relative; font-weight: 500; color: #4a4a4a; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: color 0.3s ease; } .ds-nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #000; transform: scaleX(0); transform-origin: right; transition: transform 0.4s cubic-bezier(0.165,0.84,0.44,1); } .ds-nav-links a:hover, .ds-nav-links a:focus-visible { color: #000; outline: none; } .ds-nav-links a:hover::after, .ds-nav-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }"
+      "description": "Fixed frosted-glass pill: the chilovesyuu signature in Adlery Swash as the home link, uppercase tracked section links with a left-to-right underline on hover that stays drawn under the current page, an optional quiet status badge, and a 2px ink focus ring.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">chilovesyuu</a><ul class=\"ds-nav-links\"><li><a href=\"#\" aria-current=\"page\"><span class=\"ds-nav-label\">Gallery</span></a></li><li><a href=\"#\"><span class=\"ds-nav-label\">Commission</span> <span class=\"ds-nav-status\">Closed</span></a></li><li><a href=\"#\"><span class=\"ds-nav-label\">Contact</span></a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 3rem; background: rgba(255,255,255,0.2); -webkit-backdrop-filter: blur(15px) saturate(180%); backdrop-filter: blur(15px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-nav-logo { font-family: 'Adlery Swash', cursive; font-size: 2rem; font-weight: 400; line-height: 1; color: #1a1a1a; text-decoration: none; } .ds-nav-links { display: flex; align-items: center; list-style: none; gap: 2.5rem; margin: 0; padding: 0; } .ds-nav-links a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; font-weight: 500; color: #4a4a4a; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: color 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-nav-label { position: relative; } .ds-nav-label::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #000; transform: scaleX(0); transform-origin: right; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-nav-links a:hover, .ds-nav-links a[aria-current='page'] { color: #000; } .ds-nav-links a:hover .ds-nav-label::after, .ds-nav-links a[aria-current='page'] .ds-nav-label::after { transform: scaleX(1); transform-origin: left; } .ds-nav-status { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; line-height: 1; color: #4a4a4a; background: rgba(0,0,0,0.06); border-radius: 50px; padding: 0.3em 0.65em; } .ds-nav-logo:focus-visible, .ds-nav-links a:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; border-radius: 4px; } .ds-nav-links a:focus-visible { outline-offset: 6px; }"
     },
     {
       "name": "Filter Chip",
@@ -70,9 +76,9 @@
       "name": "Artwork Card",
       "kind": "card",
       "refersTo": "artwork-card",
-      "description": "Masonry gallery card: natural-ratio image, serif title, uppercase meta, tag badges. Scales up on hover.",
-      "html": "<article class=\"ds-art-card\"><div class=\"ds-art-image\"></div><div class=\"ds-art-info\"><h3 class=\"ds-art-title\">Rose Street</h3><p class=\"ds-art-meta\">Digital &middot; 2025</p><div class=\"ds-art-tags\"><span class=\"ds-tag\">Illustration</span><span class=\"ds-tag\">Background</span></div></div></article>",
-      "css": ".ds-art-card { width: 300px; background: #fff; border-radius: 1rem; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05); transition: all 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-art-card:hover, .ds-art-card:focus-visible { transform: scale(1.05); box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 10px 20px rgba(0,0,0,.05), 0 20px 40px rgba(0,0,0,.1); } .ds-art-image { aspect-ratio: 4 / 5; background: linear-gradient(160deg, #c9cfe0, #e9d6e2 55%, #f7f7f9); } .ds-art-info { padding: 1.25rem; } .ds-art-title { font-family: 'The Seasons', Georgia, serif; font-size: 1.3rem; font-weight: 600; margin: 0 0 0.35rem; color: #1a1a1a; } .ds-art-meta { font: 0.85rem Inter, -apple-system, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: #4a4a4a; margin: 0 0 1rem; } .ds-art-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-tag { font: 0.75rem Inter, -apple-system, 'Segoe UI', sans-serif; padding: 0.25rem 0.75rem; background: rgba(0,0,0,0.05); border-radius: 1rem; color: #4a4a4a; }"
+      "description": "Masonry wall card: natural-ratio image with LQIP and alt text, serif title, one uppercase meta line (medium, year, Animation or Storybook, N pages). Lifts 4px on hover where a pointer can hover; the keyboard ring is drawn around the card.",
+      "html": "<article class=\"ds-art-card\"><div class=\"ds-art-image\"></div><div class=\"ds-art-info\"><h3 class=\"ds-art-title\"><button type=\"button\">Rose Street</button></h3><p class=\"ds-art-meta\">Krita &middot; 2025 &middot; Storybook, 14&nbsp;pages</p></div></article>",
+      "css": ".ds-art-card { position: relative; width: 300px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1); } @media (hover: hover) and (pointer: fine) { .ds-art-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 10px 20px rgba(0,0,0,.05), 0 20px 40px rgba(0,0,0,.1); } } .ds-art-card:has(button:focus-visible) { outline: 2px solid #1a1a1a; outline-offset: 4px; } .ds-art-image { aspect-ratio: 4 / 5; background: linear-gradient(160deg, #c9cfe0, #e9d6e2 55%, #f7f7f9); } .ds-art-info { padding: 0.85rem 1.1rem 0.95rem; } .ds-art-title { font-family: 'The Seasons', Georgia, serif; font-size: 1.3rem; font-weight: 600; line-height: 1.25; margin: 0; color: #1a1a1a; } .ds-art-title button { all: unset; cursor: pointer; } .ds-art-title button::after { content: ''; position: absolute; inset: 0; } .ds-art-title button:focus-visible { outline: none; } .ds-art-meta { font: 500 0.75rem/1.5 Inter, -apple-system, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; color: #4a4a4a; margin: 0.4rem 0 0; }"
     },
     {
       "name": "Contact Card",
@@ -91,12 +97,12 @@
       "css": ".ds-btn-request { display: inline-block; padding: 1rem 3rem; background: #1a1a1a; color: #fff; border: 1px solid #1a1a1a; font-family: 'The Seasons', Georgia, serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; text-decoration: none; transition: all 0.3s ease; } .ds-btn-request:hover, .ds-btn-request:focus-visible { background: transparent; color: #1a1a1a; outline: none; }"
     },
     {
-      "name": "Hero Link",
+      "name": "Label Link",
       "kind": "button",
-      "refersTo": "hero-link",
-      "description": "Boxless text link from the home hero that slides right and reveals a serif arrow on hover.",
-      "html": "<a class=\"ds-hero-link\" href=\"#\">View Gallery <span class=\"ds-arrow\">&rarr;</span></a>",
-      "css": ".ds-hero-link { display: inline-flex; align-items: center; gap: 0.5rem; color: #000; font: 500 0.95rem Inter, -apple-system, 'Segoe UI', sans-serif; text-decoration: none; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-arrow { opacity: 0; transform: translateX(-10px); font-family: serif; font-size: 1.2rem; line-height: 1; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-hero-link:hover, .ds-hero-link:focus-visible { transform: translateX(8px); color: #767676; outline: none; } .ds-hero-link:hover .ds-arrow, .ds-hero-link:focus-visible .ds-arrow { opacity: 1; transform: translateX(0); }"
+      "refersTo": "label-link",
+      "description": "Boxless text link with a 1px underline and a stroked arrow at rest; the arrow eases out on hover. 44px tall. Used in the hero (primary: 600 weight, solid underline; Commission Me gains a Closed pill while closed), the home doors, and the gallery's closing links (uppercase).",
+      "html": "<a class=\"ds-label-link ds-label-link--primary\" href=\"#\">View Gallery <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a> <a class=\"ds-label-link\" href=\"#\">Commission Me <span class=\"ds-pill\">Closed</span> <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-label-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.25rem; color: #000; font: 500 1rem Inter, -apple-system, 'Segoe UI', sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; text-decoration-color: rgba(0,0,0,0.3); transition: gap 0.4s cubic-bezier(0.16,1,0.3,1), text-decoration-color 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-label-link--primary { font-weight: 600; text-decoration-color: #000; } .ds-label-link:hover { gap: 0.8rem; text-decoration-color: #000; } .ds-label-link:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; } .ds-label-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-pill { display: inline-block; padding: 0.3em 0.65em; border-radius: 50px; background: rgba(0,0,0,0.08); font-size: 0.7rem; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; color: #4a4a4a; }"
     },
     {
       "name": "Terms Panel",
@@ -105,25 +111,57 @@
       "description": "Commission terms container that inverts to black and lifts on hover.",
       "html": "<section class=\"ds-terms\"><h3 class=\"ds-terms-title\">Do's</h3><ul class=\"ds-terms-list\"><li>Original characters</li><li>Fan art</li></ul></section>",
       "css": ".ds-terms { width: 320px; padding: 2rem; background: #fff; color: #1a1a1a; border: 1px solid rgba(0,0,0,0.1); border-radius: 20px; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-terms:hover { background: #000; color: #fff; border-color: #000; transform: scale(1.05); box-shadow: 0 30px 60px rgba(0,0,0,0.15); } .ds-terms-title { font-family: 'The Seasons', Georgia, serif; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.1); } .ds-terms:hover .ds-terms-title { border-color: rgba(255,255,255,0.2); } .ds-terms-list { list-style-type: '\\2022  '; padding-left: 1.2rem; margin: 0; font: 0.9rem/1.4 Inter, -apple-system, 'Segoe UI', sans-serif; } .ds-terms-list li { margin-bottom: 0.5rem; }"
+    },
+    {
+      "name": "Lightbox",
+      "kind": "dialog",
+      "refersTo": "lightbox",
+      "description": "One native modal dialog for Home, Gallery and Commission: close control, the piece contained, and a caption row (serif title, uppercase meta with page count, optional description) flanked by prev/next discs that step through storybook pages, then pieces, and stop at both ends. White focus rings on the dark surface.",
+      "html": "<div class=\"ds-lightbox\"><button class=\"ds-lb-btn ds-lb-close\" aria-label=\"Close\">&times;</button><div class=\"ds-lb-stage\"><div class=\"ds-lb-art\"></div></div><div class=\"ds-lb-footer\"><button class=\"ds-lb-btn\" aria-label=\"Previous page\">&lsaquo;</button><div class=\"ds-lb-caption\"><p class=\"ds-lb-title\">Bunny Buddies &amp; The Wild Heart</p><p class=\"ds-lb-meta\">Krita &middot; 2025 &middot; Storybook, 14 pages &middot; Page 3 of 14</p></div><button class=\"ds-lb-btn\" aria-label=\"Next page\">&rsaquo;</button></div></div>",
+      "css": ".ds-lightbox { --focus-ring: #fff; display: grid; grid-template-rows: auto 1fr auto; gap: 0.75rem; justify-items: center; width: 640px; height: 420px; padding: 0.75rem 1rem 1rem; background: rgba(0,0,0,0.9); color: #fff; } .ds-lb-close { justify-self: end; } .ds-lb-stage { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0; } .ds-lb-art { width: 200px; height: 100%; background: linear-gradient(160deg, #e9b9a8, #f3d9c9); } .ds-lb-footer { display: grid; grid-template-columns: 44px 1fr 44px; gap: 1rem; align-items: center; width: 100%; } .ds-lb-caption { text-align: center; } .ds-lb-title { font: 1.2rem 'The Seasons', Georgia, serif; margin: 0; } .ds-lb-meta { font: 500 0.75rem Inter, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.72); margin: 0.3rem 0 0; } .ds-lb-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 1.2rem; cursor: pointer; } .ds-lb-btn:hover { background: rgba(255,255,255,0.24); } .ds-lb-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }"
     }
   ],
   "narrative": {
     "northStar": "The Quiet Gallery Wall",
-    "overview": "The interface is the wall and the frame, never the painting. Every surface is white or near-white, every piece of UI text is black or a shade of gray, and the only color on any page belongs to Jillianne's artwork. Her own painting opens the site: a full-bleed hero of a misty flower-covered street that fades through a white veil into the page below, so the art and the wall become one surface.\n\nPersonality comes from three typographic voices rather than from color or ornament: a flowing script signature for the name chilovesyuu, an elegant high-contrast serif for headings and titles, and a plain sans (Inter) for everything that needs to be read or tapped. Space is generous and mostly centered. Pieces of UI float softly above the white: a frosted-glass pill navbar, rounded cards with layered feather-light shadows, pill-shaped filter chips. Hover states lift and grow, so the site feels tactile and gently responsive while staying calm at rest.\n\nThe system rejects loud colored UI (no brand accent competing with the work) and the generic corporate or template-portfolio look.",
+    "overview": "The interface is the wall and the frame, never the painting. Every surface is white or near-white, every piece of UI text is black or a shade of gray, and the only color on any page belongs to Jillianne's artwork. Her own painting opens the site: a full-bleed hero of a misty flower-covered street, lifted only where the name and links sit and fading into the page over its bottom third, so the painting keeps its colour and the art and the wall become one surface.\n\nPersonality comes from three typographic voices rather than from color or ornament: a flowing script signature for the name chilovesyuu, an elegant high-contrast serif for headings and titles, and a plain sans (Inter) for everything that needs to be read or tapped. Space is generous and mostly centered. Pieces of UI float softly above the white: a frosted-glass pill navbar, rounded cards with layered feather-light shadows, pill-shaped filter chips. Hover states lift and grow, so the site feels tactile and gently responsive while staying calm at rest.\n\nThe system rejects loud colored UI (no brand accent competing with the work) and the generic corporate or template-portfolio look.",
     "keyCharacteristics": [
       "Monochrome UI on white; the artwork is the only source of color.",
       "Three type voices: script signature, serif headings, sans body and labels.",
       "Soft, rounded, floating surfaces with layered low-opacity shadows.",
-      "Hover lifts and scales; entrances fade up with a long ease-out.",
+      "Hover lifts and scales (only on hover-capable pointers); entrances rise from a visible resting state with a long ease-out.",
       "Centered, airy layouts with an 8rem top clearance for the floating navbar."
     ],
     "rules": [
-      { "name": "The Art Owns the Color Rule", "body": "No UI element carries a hue. Color on screen comes from the artwork, the hero painting, or a third-party logo; any new accent, tint, or colored button breaks the wall.", "section": "colors" },
-      { "name": "The Gray Ladder Rule", "body": "Text hierarchy is expressed by stepping down the grays (ink, graphite, ash, mist), not by adding color or weight.", "section": "colors" },
-      { "name": "The Signature Rule", "body": "The script face is the artist's signature. Use it only for the name chilovesyuu, never for headings, buttons, or decoration.", "section": "typography" },
-      { "name": "The Spaced Caps Rule", "body": "Every uppercase string gets positive tracking (0.05em minimum, 0.1 to 0.2em for serif titles). Uppercase without tracking does not appear in this system.", "section": "typography" },
-      { "name": "The Whisper Shadow Rule", "body": "No single shadow layer exceeds 0.2 alpha black. Depth is built by stacking faint layers, never by one hard drop shadow.", "section": "elevation" },
-      { "name": "The Lift on Touch Rule", "body": "Elevation increases only in response to interaction (hover lifts, scale-ups, deeper shadows). At rest, surfaces sit low.", "section": "elevation" }
+      {
+        "name": "The Art Owns the Color Rule",
+        "body": "No UI element carries a hue. Color on screen comes from the artwork, the hero painting, or a third-party logo; any new accent, tint, or colored button breaks the wall.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gray Ladder Rule",
+        "body": "Text hierarchy is expressed by stepping down the grays (ink, graphite, ash, mist), not by adding color or weight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signature Rule",
+        "body": "The script face is the artist's signature. Use it only for the name chilovesyuu, never for headings, buttons, or decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Spaced Caps Rule",
+        "body": "Every uppercase string gets positive tracking (0.05em minimum, 0.1 to 0.2em for serif titles). Uppercase without tracking does not appear in this system.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whisper Shadow Rule",
+        "body": "No single shadow layer exceeds 0.2 alpha black. Depth is built by stacking faint layers, never by one hard drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lift on Touch Rule",
+        "body": "Elevation increases only in response to interaction (hover lifts, scale-ups, deeper shadows). At rest, surfaces sit low.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do keep every UI surface white and every UI text color on the gray ladder (ink, graphite, ash, mist); let the artwork supply all color.",
@@ -134,7 +172,8 @@
       "Do use the cubic-bezier(0.16, 1, 0.3, 1) ease-out for entrances and hover transitions.",
       "Do round interactive surfaces: pills for navigation and filters, 16px for cards, 20px for panels.",
       "Do show artwork at its natural aspect ratio.",
-      "Do reserve 8rem of top space on interior pages for the floating navbar."
+      "Do reserve 8rem of top space on interior pages for the floating navbar.",
+      "Use the shared Lightbox, focus ring (--focus-ring) and reduced-motion rule rather than adding local versions."
     ],
     "donts": [
       "Don't introduce a brand accent color, colored buttons, or tinted backgrounds; loud colored UI is ruled out.",

@@ -1,0 +1,172 @@
+/* Loading and error states shared by every page (see PageError and each loading.tsx). */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 2rem 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.message {
+  max-width: 34rem;
+  color: var(--accent-color);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
+
+.button {
+  padding: 1rem 2.5rem;
+  background-color: var(--text-color);
+  color: var(--background-color);
+  border: 1px solid var(--text-color);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition:
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.frames {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+  margin-bottom: 2rem;
+}
+
+.sideFrame,
+.centerFrame,
+.line {
+  display: block;
+  background: #f5f5f7;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.sideFrame {
+  width: clamp(56px, 13vw, 100px);
+  height: clamp(80px, 20vw, 140px);
+  opacity: 0.6;
+}
+
+.centerFrame {
+  width: clamp(150px, 40vw, 240px);
+  height: clamp(200px, 48vw, 300px);
+}
+
+.line {
+  width: min(320px, 80%);
+  height: 1rem;
+  border-radius: 50px;
+}
+
+.lineShort {
+  width: min(200px, 50%);
+}
+
+/* Gallery: a row of chips over three columns of placeholder cards. */
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 2.5rem;
+}
+
+.chips .line {
+  width: 5.5rem;
+  height: 2.25rem;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  width: 100%;
+  max-width: 1336px;
+}
+
+.card {
+  display: block;
+  height: 320px;
+  border-radius: 16px;
+  background: #f5f5f7;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.card:nth-child(3n + 2) {
+  height: 420px;
+}
+
+@media (max-width: 999.98px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599.98px) {
+  .wall {
+    grid-template-columns: minmax(0, 450px);
+    justify-content: center;
+  }
+
+  .card:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-color: transparent;
+    color: var(--text-color);
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 7rem 1rem 3rem;
+  }
+}

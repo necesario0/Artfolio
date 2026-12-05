@@ -14,11 +14,13 @@ interface ArtworkCardProps {
   artwork: Artwork;
   onOpen: (artwork: Artwork) => void;
   sizes: string;
-  /** Tags to show as badges; omit for a caption without badges. */
-  tags?: string[];
 }
 
-export default function ArtworkCard({ artwork, onOpen, sizes, tags }: ArtworkCardProps) {
+/**
+ * One piece on a wall: the art at its natural ratio and a light caption (title,
+ * then medium, year and kind). The title is the card's one control.
+ */
+export default function ArtworkCard({ artwork, onOpen, sizes }: ArtworkCardProps) {
   const height = Math.round((RENDER_WIDTH * artwork.height) / Math.max(artwork.width, 1));
   const poster = urlFor(artwork.image).width(RENDER_WIDTH).auto('format').url();
 
@@ -43,7 +45,8 @@ export default function ArtworkCard({ artwork, onOpen, sizes, tags }: ArtworkCar
         ) : (
           <Image
             src={poster}
-            alt=""
+            // The title button already names the piece; alt adds what the picture shows.
+            alt={artwork.image.alt ?? ''}
             width={RENDER_WIDTH}
             height={height}
             sizes={sizes}
@@ -60,15 +63,6 @@ export default function ArtworkCard({ artwork, onOpen, sizes, tags }: ArtworkCar
           </button>
         </h3>
         <p className={styles.details}>{artworkMeta(artwork)}</p>
-        {tags && tags.length > 0 && (
-          <ul className={styles.tagList} aria-label="Tags">
-            {tags.map((tag) => (
-              <li key={tag} className={styles.tagBadge}>
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
       </figcaption>
     </figure>
   );

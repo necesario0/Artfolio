@@ -22,6 +22,14 @@ export const commissionType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'exampleVideo',
+      title: 'Example Animation (optional)',
+      type: 'file',
+      options: { accept: 'video/mp4,video/webm' },
+      description:
+        'For animated tiers: an MP4 or WebM clip that plays when visitors open the example full size. The example image above stays as its cover.',
+    }),
+    defineField({
       name: 'prices',
       title: 'Pricing',
       type: 'array',
