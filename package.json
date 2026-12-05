@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@sanity/image-url": "^2.1.1",
+    "@sanity/orderable-document-list": "^2.0.32",
     "@sanity/vision": "^5.28.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "lexorank": "^1.0.5",
     "typescript": "^5"
   }
 }

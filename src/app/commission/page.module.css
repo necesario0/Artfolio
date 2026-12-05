@@ -83,7 +83,7 @@
   opacity: 1;
   transform: scale(1.1);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  border: 2px solid var(--foreground);
+  border: 2px solid var(--text-color);
   z-index: 2;
   animation: spinIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
@@ -148,7 +148,7 @@
 }
 
 .priceValue {
-  color: var(--accent);
+  color: var(--accent-color);
 }
 
 .paymentInfo {
@@ -177,20 +177,20 @@
 .requestButton {
   margin-top: 2rem;
   padding: 1rem 3rem;
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: var(--text-color);
+  color: var(--background-color);
   text-decoration: none;
   font-family: var(--font-serif);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 0.9rem;
   transition: all 0.3s ease;
-  border: 1px solid var(--foreground);
+  border: 1px solid var(--text-color);
 }
 
 .requestButton:hover {
   background-color: transparent;
-  color: var(--foreground);
+  color: var(--text-color);
 }
 
 .navigationButtons {
@@ -205,11 +205,11 @@
   font-size: 0.8rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  color: var(--foreground);
+  color: var(--text-color);
 }
 
 .navBtn:hover {
-  background: var(--foreground);
+  background: var(--text-color);
   color: #fff;
 }
 
@@ -227,8 +227,19 @@
   max-width: 500px;
 }
 
+.closedContent .title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  margin-bottom: 1.5rem;
+}
+
 .closedContent .message {
-  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--accent-color);
+  margin-bottom: 2.5rem;
 }
 
 /* Lightbox Styles */
@@ -283,7 +294,7 @@
 
 .darkContainer {
   background-color: #fff;
-  color: var(--foreground);
+  color: var(--text-color);
   padding: 2rem;
   border-radius: 20px;
   width: 100%;
@@ -333,7 +344,7 @@
   margin-bottom: 1rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   padding-bottom: 0.5rem;
-  color: var(--foreground);
+  color: var(--text-color);
 }
 
 .sectionTitleLight {
@@ -345,7 +356,7 @@
   margin-bottom: 1rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   padding-bottom: 0.5rem;
-  color: var(--foreground);
+  color: var(--text-color);
 }
 
 .list {
@@ -363,7 +374,7 @@
 .generalTerms {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--foreground);
+  color: var(--text-color);
 }
 
 .generalTerms h3 {

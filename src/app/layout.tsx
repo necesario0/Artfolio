@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import NavbarWrapper from "@/components/NavbarWrapper";
 import Navbar from "@/components/Navbar";
-import { adleryPro, adlerySwash, theSeasons } from "./fonts";
+import { adleryPro, adlerySwash, inter, theSeasons } from "./fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className={`${adleryPro.variable} ${adlerySwash.variable} ${theSeasons.variable}`}>
         <Suspense fallback={<Navbar commissionsOpen={true} />}>
           <NavbarWrapper />

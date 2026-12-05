@@ -1,45 +1,44 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import LoadingScreen from '@/components/LoadingScreen';
 import { client } from '@/sanity/lib/client';
+import { ARTWORK_PROJECTION, type Artwork } from '@/lib/artwork';
+import BioReveal from './BioReveal';
+import SelectedWork from './SelectedWork';
 import styles from './page.module.css';
 
-const SETTINGS_QUERY = `*[_type == "siteSettings"][0]{commissionsOpen}`;
+export const revalidate = 0; // Always fetch fresh data
 
-export default function Home() {
-  const [isBioVisible, setIsBioVisible] = useState(false);
-  const [commissionsOpen, setCommissionsOpen] = useState(true);
-  const bioRef = useRef<HTMLElement>(null);
+const HOME_SELECTED_LIMIT = 6;
 
-  useEffect(() => {
-    // Fetch settings on client mount since it's a client component
-    client.fetch(SETTINGS_QUERY).then(data => {
-      setCommissionsOpen(data?.commissionsOpen ?? true);
-    });
+const HOME_QUERY = `*[_id == "siteSettings"][0]{
+  commissionsOpen,
+  "selected": selectedWork[]->${ARTWORK_PROJECTION}
+}`;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsBioVisible(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
+interface HomeData {
+  commissionsOpen: boolean | null;
+  selected: (Artwork | null)[] | null;
+}
 
-    const currentBioRef = bioRef.current;
-    if (currentBioRef) {
-      observer.observe(currentBioRef);
-    }
-
-    return () => {
-      if (currentBioRef) {
-        observer.unobserve(currentBioRef);
-      }
+async function getHomeData() {
+  try {
+    const data = await client.fetch<HomeData | null>(HOME_QUERY);
+    return {
+      commissionsOpen: data?.commissionsOpen ?? true,
+      // Dangling references (a deleted artwork) come back as null.
+      selected: (data?.selected ?? [])
+        .filter((artwork): artwork is Artwork => artwork !== null)
+        .slice(0, HOME_SELECTED_LIMIT),
     };
-  }, []);
+  } catch (error) {
+    console.error('Failed to load home page data', error);
+    return { commissionsOpen: true, selected: [] as Artwork[] };
+  }
+}
+
+export default async function Home() {
+  const { commissionsOpen, selected } = await getHomeData();
 
   return (
     <main>
@@ -90,11 +89,10 @@ export default function Home() {
         </div>
       </section>
 
+      {selected.length > 0 && <SelectedWork artworks={selected} />}
+
       {/* Bio Section */}
-      <section 
-        ref={bioRef}
-        className={`${styles.bioSection} ${isBioVisible ? styles.bioVisible : ''}`}
-      >
+      <BioReveal className={styles.bioSection} visibleClassName={styles.bioVisible}>
         <div className={styles.artistProfileHeader}>
           <div className={styles.artistAvatarPlaceholder}>
             <div className={styles.avatarCircle} title="Profile Picture Placeholder">
@@ -205,7 +203,7 @@ export default function Home() {
             />
           </div>
         </div>
-      </section>
+      </BioReveal>
     </main>
   );
 }
