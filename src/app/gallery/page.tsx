@@ -4,7 +4,7 @@ import { getSiteSettings } from '@/lib/siteSettings';
 import GalleryView from './GalleryView';
 import styles from './page.module.css';
 
-// Rendered per request: the active chip comes from the URL (?tag=, ?view=all), and
+// Rendered per request: the active category comes from the URL (?tag=, ?view=selected), and
 // reads go through Sanity's CDN. A failed request shows error.tsx.
 export const revalidate = 0;
 
@@ -24,11 +24,7 @@ export default async function GalleryPage() {
   return (
     <main className={styles.container}>
       <h1 className={styles.title}>Art Gallery</h1>
-      <GalleryView
-        artworks={artworks}
-        selected={selected}
-        tags={orderTags(artworks, settings?.galleryTagOrder ?? [])}
-      />
+      <GalleryView artworks={artworks} selected={selected} tags={orderTags(artworks, settings?.galleryTagOrder ?? [])} />
     </main>
   );
 }

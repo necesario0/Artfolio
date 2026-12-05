@@ -46,6 +46,8 @@
   font-weight: 400;
   line-height: 1;
   color: #1a1a1a;
+  /* The script's ink rides high in its line box: drop it so it centers with the links. */
+  translate: 0 0.09em;
 }
 
 .links {

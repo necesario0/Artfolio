@@ -29,8 +29,8 @@ export default function SelectedWork({ artworks }: { artworks: Artwork[] }) {
         )}
       />
 
-      <Link href="/gallery?view=all" className={styles.allLink}>
-        See all work
+      <Link href="/gallery" className={styles.allLink}>
+        Browse the gallery
         <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.arrow}>
           <path d="M4 12h15M13 6l6 6-6 6" />
         </svg>

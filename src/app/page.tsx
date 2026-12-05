@@ -5,6 +5,7 @@ import { urlFor } from '@/sanity/lib/image';
 import { ARTWORK_PROJECTION, type Artwork } from '@/lib/artwork';
 import { optionalText, resolveAboutContent, resolveContactContent } from '@/lib/siteContent';
 import { getSiteSettings, isCommissionsOpen, type SiteSettings } from '@/lib/siteSettings';
+import ToolBadge from '@/components/ToolBadge';
 import SelectedWork from './SelectedWork';
 import styles from './page.module.css';
 
@@ -42,12 +43,23 @@ function Arrow() {
   );
 }
 
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.pin}>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.25" />
+    </svg>
+  );
+}
+
 export default async function Home() {
   const { settings, selected } = await getHomeData();
   const commissionsOpen = isCommissionsOpen(settings);
   const about = resolveAboutContent(settings);
   const contact = resolveContactContent(settings);
   const heroCaption = optionalText(settings?.heroCaption);
+  // Her name line shows only when she has typed one in the Studio.
+  const heroName = optionalText(settings?.artistName);
   const portrait = settings?.portrait?.asset ? settings.portrait : null;
 
   const email = optionalText(settings?.email);
@@ -80,8 +92,15 @@ export default async function Home() {
             chilovesyuu
           </h1>
           <p className={`${styles.heroSubtitle} ${styles.animate}`} style={{ animationDelay: '0.4s' }}>
-            <span className={styles.heroName}>{about.name}</span>
+            {heroName && <span className={styles.heroName}>{heroName}</span>}
             <span className={styles.heroRole}>Illustrator &amp; Animator</span>
+            {about.location && (
+              <span className={styles.heroLocation}>
+                <span className="visually-hidden">Based in </span>
+                <PinIcon />
+                {about.location}
+              </span>
+            )}
           </p>
 
           <div className={`${styles.heroLinks} ${styles.animate}`} style={{ animationDelay: '0.55s' }}>
@@ -134,11 +153,7 @@ export default async function Home() {
         </div>
 
         <dl className={styles.facts}>
-          <div className={styles.fact}>
-            <dt>Based in</dt>
-            <dd>{about.location}</dd>
-          </div>
-          <div className={styles.fact}>
+          <div className={`${styles.fact} ${styles.factWide}`}>
             <dt>Studied</dt>
             <dd>
               <ul className={styles.factList}>
@@ -157,7 +172,9 @@ export default async function Home() {
                     {group.label && <span className={styles.toolGroupLabel}>{group.label}</span>}
                     <ul className={styles.tools}>
                       {group.tools.map((tool) => (
-                        <li key={tool}>{tool}</li>
+                        <li key={tool}>
+                          <ToolBadge name={tool} />
+                        </li>
                       ))}
                     </ul>
                   </li>

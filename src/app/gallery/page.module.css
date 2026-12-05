@@ -12,45 +12,24 @@
   animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Filter chips: one compact row that stays put whichever chip is active. */
-.filterContainer {
-  margin: 0 -1.5rem 1.25rem;
+/* Category chips: centered, wrapping onto as many rows as they need. */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 900px;
+  margin: 0 auto 1.75rem;
   animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
-/* Always one row: centered when it fits, scrolls sideways when it does not. */
-.filterBar {
-  display: flex;
-  gap: 0.45rem;
-  margin: 0 auto;
-  overflow-x: auto;
-  padding: 0.4rem 0.25rem 0.6rem;
-  scrollbar-width: none;
-}
-
-.filterBar::-webkit-scrollbar {
-  display: none;
-}
-
-.filterBar[data-fade-end] {
-  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent 100%);
-}
-
-.filterBar[data-fade-start] {
-  mask-image: linear-gradient(to right, transparent 0, #000 3rem);
-}
-
-.filterBar[data-fade-start][data-fade-end] {
-  mask-image: linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%);
-}
-
-/* Auto margins center the row without clipping its start when it overflows. */
-.filterBar > :first-child {
-  margin-left: auto;
-}
-
-.filterBar > :last-child {
-  margin-right: auto;
+/* The landing: categories only, and a quiet line saying what to do. */
+.prompt {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-style: italic;
+  color: #666666;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
 .filterButton {
@@ -104,7 +83,7 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* What is showing, and the way back to everything. Fixed height: no layout jump. */
+/* What is showing. */
 .status {
   display: flex;
   align-items: center;
@@ -133,26 +112,6 @@
   font-size: 0.85rem;
   color: #666666;
   font-variant-numeric: tabular-nums;
-}
-
-.clearFilterButton {
-  flex: none;
-  background: none;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 50px;
-  padding: 0.5rem 1.1rem;
-  min-height: 2.25rem;
-  font-size: 0.85rem;
-  color: #666666;
-  cursor: pointer;
-  transition:
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.clearFilterButton:hover {
-  border-color: #000000;
-  color: #000000;
 }
 
 .wall {
@@ -220,11 +179,6 @@
   .container {
     padding: 6.5rem 1.5rem 3rem;
   }
-
-  .filterBar {
-    padding-inline: 1.5rem;
-    scroll-padding-inline: 1.5rem;
-  }
 }
 
 @media (max-width: 600px) {
@@ -236,14 +190,9 @@
     margin-bottom: 1.5rem;
   }
 
-  /* Bleed the sideways-scrolling row to the screen edges. */
-  .filterContainer {
-    margin: 0 -1.25rem 1.25rem;
-  }
-
   .filterBar {
-    padding-inline: 1.25rem;
-    scroll-padding-inline: 1.25rem;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
   }
 
   .status {

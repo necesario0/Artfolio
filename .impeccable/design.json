@@ -19,7 +19,7 @@
       "headline": { "displayName": "Headline", "purpose": "Page titles: Art Gallery, Commissions, Get in Touch." },
       "title": { "displayName": "Section Title", "purpose": "Uppercase tracked serif section titles with a hairline rule beneath (Commission and Contact)." },
       "artwork-title": { "displayName": "Artwork Title", "purpose": "Artwork names on cards and in the lightbox caption, the gallery status label, contact handles, her name in the hero." },
-      "body": { "displayName": "Body", "purpose": "Bio paragraphs in graphite at a 680px measure, the first as an ink lead. Inter, self-hosted via next/font." },
+      "body": { "displayName": "Body", "purpose": "Bio paragraphs in graphite at a 680px measure, all set alike. Inter, self-hosted via next/font." },
       "label": { "displayName": "Label", "purpose": "Uppercase tracked UI labels: nav links and label links." },
       "wordmark": { "displayName": "Wordmark", "purpose": "The navbar signature." },
       "wordmark-mobile": { "displayName": "Wordmark (mobile)", "purpose": "The navbar signature under 768px." },
